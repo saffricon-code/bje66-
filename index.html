@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yes or No</title>
+<title>yesno</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%20100%20100%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cpath%20d%3D%22M50%202%20A48%2048%200%200%200%2050%2098%20Z%22%20fill%3D%22%2300A884%22/%3E%3Cpath%20d%3D%22M50%202%20A48%2048%200%200%201%2050%2098%20Z%22%20fill%3D%22%23E5383B%22/%3E%3Cpath%20d%3D%22M20%2051%20L31%2062%20L44%2038%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M60%2038%20L78%2062%20M78%2038%20L60%2062%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -12,10 +13,13 @@
    PICTURE: the slip itself, large; on Yes it becomes a photo card with the selfie.
    COLOUR and TYPE: white paper, ink, deep teal for yes, stamp red for no; Libre Caslon + Inter.
    LAYOUT: one calm column; slip first, controls under it. */
-:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0d1416);--paper:light-dark(#fff,#162024);--ink:light-dark(#14161a,#e9eeee);--mute:light-dark(#5b6466,#9aa7a9);--rule:light-dark(#d7dddd,#2b383c);--teal:light-dark(#0b5d63,#4fb3b9);--red:light-dark(#b3261e,#ff7a70);--field:light-dark(#f6f8f8,#0f181b)}
+:root{color-scheme:light dark;--bg:light-dark(#efeae2,#0b141a);--paper:light-dark(#ffffff,#1f2c34);--ink:light-dark(#111b21,#e9edef);--mute:light-dark(#667781,#8696a0);--rule:light-dark(#d1d7db,#2a3942);--teal:light-dark(#008069,#00a884);--red:light-dark(#ea0038,#f15c6d);--field:light-dark(#f0f2f5,#2a3942);--bar:light-dark(#008069,#202c33);--bubble:light-dark(#d9fdd3,#005c4b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg) radial-gradient(circle at 1px 1px,light-dark(rgba(0,0,0,.035),rgba(255,255,255,.025)) 1px,transparent 0) 0 0/18px 18px;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.topbar{background:var(--bar);color:#fff;padding:14px max(5vw,16px);display:flex;align-items:center;gap:12px;font:600 19px Inter,sans-serif}
+.topbar .dot{width:34px;height:34px;border-radius:50%;background:#25d366;display:grid;place-items:center;flex:none}
+.topbar small{display:block;font:400 13px Inter,sans-serif;opacity:.85}
 .wrap{max-width:620px;margin:0 auto;padding:clamp(20px,4vw,48px) 16px 64px}
 h1{font:700 clamp(30px,6vw,42px)/1.05 "Libre Caslon Text",Georgia,serif;margin:0 0 6px;text-wrap:balance}
 h2{font:600 17px/1.3 Inter,sans-serif;margin:32px 0 10px}
@@ -34,7 +38,8 @@ h2{font:600 17px/1.3 Inter,sans-serif;margin:32px 0 10px}
 .yn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:10px;border:0;font:600 17px Inter,sans-serif;cursor:pointer;text-decoration:none;padding:0 16px;text-align:center;width:100%}
 .btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.kind:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-.y{background:var(--teal);color:#fff}.n{background:var(--paper);color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.y{background:var(--teal);color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.lede{background:var(--bubble);color:var(--ink)!important;padding:10px 14px;border-radius:0 10px 10px 10px;display:inline-block;max-width:100%;box-shadow:0 1px .5px rgba(0,0,0,.13)}.n{background:var(--paper);color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
 .big{font-size:22px;min-height:64px}
 .sec{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule)}
 .note{font-size:14px;color:var(--mute);margin:12px 0 0;text-align:center}
@@ -75,204 +80,783 @@ details{margin-top:28px;font-size:14px;color:var(--mute)}summary{cursor:pointer;
 .chip.esc{background:var(--red);color:#fff}
 select{appearance:auto}
 [hidden]{display:none!important}
+.langs{margin-inline-start:auto;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.18);border-radius:99px;padding:4px 6px 4px 12px}
+.langs select{appearance:auto;background:transparent;color:#fff;border:0;font:600 15px Inter,sans-serif;min-height:36px;padding:0 4px;width:auto;cursor:pointer}
+.langs select option{color:#111b21}
+.langs select:focus-visible{outline:3px solid #25d366;outline-offset:1px}
+.tplrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}.tplrow .btn{width:auto;padding:0 18px}
+.tpl{display:inline-flex;border-radius:99px;border:1px solid var(--teal);overflow:hidden}.tpl .kind{border:0;border-radius:0;color:var(--teal);font-weight:600}.tpl .x{border:0;background:transparent;color:var(--mute);min-width:40px;min-height:40px;font-size:18px;cursor:pointer;border-inline-start:1px solid var(--rule)}
+@media(max-width:480px){.tplrow{grid-template-columns:1fr}}
+[dir=rtl] .what{padding-right:0;padding-left:90px}[dir=rtl] .stamp{right:auto;left:16px}[dir=rtl] .lede{border-radius:10px 0 10px 10px}[dir=rtl] .attn{border-left:0;border-right:6px solid var(--red)}
 </style>
 </head>
 <body>
+<header class="topbar"><span class="dot" style="background:#fff;padding:2px"><svg width="32" height="32" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2 A48 48 0 0 0 50 98 Z" fill="#00A884"/><path d="M50 2 A48 48 0 0 1 50 98 Z" fill="#E5383B"/><path d="M20 51 L31 62 L44 38" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 38 L78 62 M78 38 L60 62" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg></span><span><span data-t="app" style="letter-spacing:.01em">yesno</span><small data-t="tag">Agreements with one tap</small></span>
+  <label class="langs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><select id="lang" aria-label="Language"><option value="en">English</option><option value="af">Afrikaans</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="ar">العربية</option><option value="ru">Русский</option></select></label>
+</header>
 <main class="wrap">
 
-<!-- Other person's view -->
 <section id="vAns" hidden>
-  <h1 id="aTitle">An agreement for you</h1>
-  <p class="lede" id="aLede">Read it, then tap Yes or No. Your answer goes back on WhatsApp.</p>
+  <h1 id="aTitle"></h1>
+  <p class="lede" id="aLede"></p>
   <div id="aSlip"></div>
-
   <div id="step1">
     <ul class="checks" id="aChecks" hidden></ul>
-    <p class="ask" id="askQ">Do you agree?</p>
+    <p class="ask" id="askQ"></p>
     <div class="yn">
-      <a class="btn y big" id="aYes" target="_blank" rel="noopener">Yes</a>
-      <a class="btn n big" id="aNo" target="_blank" rel="noopener">No</a>
+      <a class="btn y big" id="aYes" target="_blank" rel="noopener" data-t="yes">Yes</a>
+      <a class="btn n big" id="aNo" target="_blank" rel="noopener" data-t="no">No</a>
     </div>
     <p class="note" id="aNote"></p>
   </div>
-
   <div id="step2" hidden>
-    <p class="ask">Take a selfie to confirm</p>
-    <label class="btn y big" for="cam">Open camera</label>
+    <p class="ask" data-t="selfieTitle">Take a selfie to confirm</p>
+    <label class="btn y big" for="cam" data-t="openCam">Open camera</label>
     <input class="file" id="cam" type="file" accept="image/*" capture="user">
-    <p class="note">Your photo is joined to this agreement and sent only to <span id="sTo"></span>. Nothing is uploaded anywhere else.</p>
-    <button class="btn sec" id="back" type="button" style="margin-top:12px">Back</button>
+    <p class="note" id="sNote"></p>
+    <button class="btn sec" id="back" type="button" style="margin-top:12px" data-t="back">Back</button>
   </div>
-
   <div id="step3" hidden>
-    <img class="card" id="cardImg" alt="Your signed agreement card with your selfie">
+    <img class="card" id="cardImg" alt="">
     <div class="stack">
-      <button class="btn y big" id="share" type="button">Send to WhatsApp</button>
-      <button class="btn sec" id="saveImg" type="button">Save the picture</button>
-      <a class="btn sec" id="textYes" target="_blank" rel="noopener">Send the Yes as text</a>
-      <button class="btn sec" id="retake" type="button">Retake selfie</button>
+      <button class="btn y big" id="share" type="button" data-t="share">Send to WhatsApp</button>
+      <button class="btn sec" id="saveImg" type="button" data-t="saveImg">Save the picture</button>
+      <a class="btn sec" id="textYes" target="_blank" rel="noopener" data-t="textYes">Send the Yes as text</a>
+      <button class="btn sec" id="retake" type="button" data-t="retake">Retake selfie</button>
     </div>
-    <p class="note" id="shareNote">If the picture doesn't go straight into WhatsApp, save it (or press and hold it) and attach it to your Yes message.</p>
+    <p class="note" id="shareNote" data-t="shareNote"></p>
   </div>
-
-  <p class="note"><a href="#" id="aNew" style="color:var(--teal)">Make my own agreement</a></p>
+  <p class="note"><a href="#" id="aNew" style="color:var(--teal)" data-t="makeOwn">Make my own agreement</a></p>
 </section>
 
-<!-- Management view -->
 <section id="vAttn" hidden>
-  <h1>For your attention</h1>
+  <h1 data-t="attnH">For your attention</h1>
   <p class="lede" id="tLede"></p>
   <div class="attn" id="tBox"></div>
   <div id="tSlip"></div>
   <div class="stack">
-    <a class="btn y" id="tAck" target="_blank" rel="noopener">Acknowledge</a>
-    <a class="btn sec" id="tReply" target="_blank" rel="noopener">Reply with a message</a>
+    <a class="btn y" id="tAck" target="_blank" rel="noopener" data-t="ack">Acknowledge</a>
+    <a class="btn sec" id="tReply" target="_blank" rel="noopener" data-t="reply">Reply with a message</a>
   </div>
-  <p class="note">Both open WhatsApp to <span id="tFrom"></span> with the reference filled in.</p>
+  <p class="note" id="tNote"></p>
 </section>
 
-<!-- Creator view -->
 <section id="vMake" hidden>
-  <h1>Agree on it with a tap</h1>
-  <p class="lede">Write what you agreed, send the link on WhatsApp, and they answer Yes or No, with a selfie if you ask for one.</p>
-
+  <h1 data-t="makeH">Agree on it with a tap</h1>
+  <p class="lede" data-t="makeLede"></p>
   <form id="f">
     <div class="two">
-      <label>Your name<input id="lName" required autocomplete="name" placeholder="BJ"></label>
-      <label>Your WhatsApp number<input id="lPhone" required inputmode="tel" placeholder="082 123 4567"></label>
+      <label><span data-t="fName"></span><input id="lName" required autocomplete="name" placeholder="BJ"></label>
+      <label><span data-t="fPhone"></span><input id="lPhone" required inputmode="tel" placeholder="082 123 4567"></label>
+    </div>
+    <div id="tplBox" hidden>
+      <p style="font-size:14px;font-weight:500;margin:0 0 6px" data-t="tplH"></p>
+      <div class="kinds" id="tpls"></div>
     </div>
     <div>
-      <p style="font-size:14px;font-weight:500;margin:0 0 6px">Kind of agreement</p>
+      <p style="font-size:14px;font-weight:500;margin:0 0 6px" data-t="fKind"></p>
       <div class="kinds" id="kinds"></div>
     </div>
-    <label>With whom?<input id="bName" required placeholder="Their name"></label>
-    <label><span id="wLabel">What's agreed</span><textarea id="what" required rows="3"></textarea></label>
+    <label><span data-t="fWho"></span><input id="bName" required data-tp="fWhoPh"></label>
+    <label><span id="wLabel"></span><textarea id="what" required rows="3"></textarea></label>
     <div class="two">
-      <label id="amtL">Amount (R, optional)<input id="amt" inputmode="decimal" placeholder="0"></label>
-      <label><span id="dLabel">By when (optional)</span><input id="due" type="date"></label>
+      <label id="amtL"><span data-t="fAmt"></span><input id="amt" inputmode="decimal" placeholder="0"></label>
+      <label><span id="dLabel"></span><input id="due" type="date"></label>
     </div>
-    <label>Details (optional)<textarea id="terms" placeholder="Anything else you both need to remember"></textarea></label>
-    <label>Checklist (optional, one item per line)<textarea id="list" rows="4" placeholder="Gate locked&#10;Pump running"></textarea><span style="font-weight:400;color:var(--mute);font-size:13px">They must tick every item before they can say Yes.</span></label>
-    <label class="check"><input type="checkbox" id="selfie" checked> Ask for a selfie with their Yes</label>
-    <button class="btn y" type="submit">Create agreement</button>
+    <label><span data-t="fDetails"></span><textarea id="terms" data-tp="fDetailsPh"></textarea></label>
+    <label><span data-t="fList"></span><textarea id="list" rows="4" data-tp="fListPh"></textarea><span style="font-weight:400;color:var(--mute);font-size:13px" data-t="fListNote"></span></label>
+    <label class="check"><input type="checkbox" id="selfie" checked> <span data-t="fSelfie"></span></label>
+    <div class="tplrow"><label><span data-t="tplName"></span><input id="tplName" data-tp="tplNamePh" maxlength="40"></label><button class="btn sec" type="button" id="tplSave" data-t="tplSave"></button></div>
+    <button class="btn y" type="submit" data-t="create"></button>
   </form>
 
   <div id="made" hidden>
-    <h2>Ready to send</h2>
+    <h2 data-t="ready"></h2>
     <div id="mSlip"></div>
     <div class="acts">
-      <a class="btn y" id="mWa" target="_blank" rel="noopener">Send on WhatsApp</a>
-      <button class="btn sec" id="mCopy" type="button">Copy link</button>
+      <a class="btn y" id="mWa" target="_blank" rel="noopener" data-t="sendWa"></a>
+      <button class="btn sec" id="mCopy" type="button" data-t="copy"></button>
     </div>
   </div>
 
-  <h2>Your agreements</h2>
+  <h2 data-t="yours"></h2>
   <div class="list" id="ledger"></div>
 
   <div id="esc" hidden>
-    <h2>Escalate for attention</h2>
-    <div class="attn"><span class="h">FOR YOUR ATTENTION</span><span id="eWhat"></span></div>
+    <h2 data-t="escH"></h2>
+    <div class="attn"><span class="h" data-t="attnCaps"></span><span id="eWhat"></span></div>
     <form id="ef">
       <div class="two">
-        <label>To (name or role)<input id="eTo" required placeholder="Managing director"></label>
-        <label>Their WhatsApp number<input id="ePh" inputmode="tel" placeholder="082 123 4567"></label>
+        <label><span data-t="eTo"></span><input id="eTo" required data-tp="eToPh"></label>
+        <label><span data-t="ePh"></span><input id="ePh" inputmode="tel" placeholder="082 123 4567"></label>
       </div>
-      <label>Reason<select id="eWhy">
-        <option>No answer received</option><option>Declined</option><option>Agreed, but not done or not paid</option><option>Dispute about the terms</option><option>Problem found at handover</option><option>Other</option>
+      <label><span data-t="eWhy"></span><select id="eWhy">
+        <option value="r1" data-t="r1"></option><option value="r2" data-t="r2"></option><option value="r3" data-t="r3"></option><option value="r4" data-t="r4"></option><option value="r5" data-t="r5"></option><option value="r6" data-t="r6"></option>
       </select></label>
-      <label>Your note (optional)<textarea id="eNote" placeholder="What you need from them"></textarea></label>
+      <label><span data-t="eNote"></span><textarea id="eNote" data-tp="eNotePh"></textarea></label>
       <div class="acts">
-        <a class="btn y" id="eSend" target="_blank" rel="noopener">Send for attention</a>
-        <button class="btn sec" id="eCancel" type="button">Cancel</button>
+        <a class="btn y" id="eSend" target="_blank" rel="noopener" data-t="eSend"></a>
+        <button class="btn sec" id="eCancel" type="button" data-t="cancel"></button>
       </div>
-      <p class="note">If you leave the number empty, WhatsApp lets you pick the person.</p>
+      <p class="note" data-t="eHint"></p>
     </form>
   </div>
 
   <details>
-    <summary>Settings: the app's link</summary>
-    <p>The link you send must open this page. If you host it on your own site, paste that address here.</p>
-    <label>App address<input id="base" placeholder="https://"></label>
+    <summary data-t="settings"></summary>
+    <p data-t="setP"></p>
+    <label><span data-t="setL"></span><input id="base" placeholder="https://"></label>
   </details>
 </section>
 
 </main>
 <script>
 {
-const ARTIFACT_URL = 'https://claude.ai/artifact/EicGpEJ8WXMTsodbaWtQzB';
+const I18N = {
+en:{
+ tplH:"My templates",tplName:"Save as template (optional)",tplNamePh:"e.g. Night shift Pivot 2",tplSave:"Save template",tplSaved:"Saved",tplNeed:"Give the template a name first.",tplDel:"Remove template",
+ app:'yesno',tag:'Agreements with one tap',yes:'Yes',no:'No',
+ askAgree:'Do you agree?',askTake:'Do you take over?',askAns:'Your answer?',
+ titleShift:'{0} hands over to you',titleAsk:'{0} asks you',titleAgree:'{0} asks you to agree',
+ ledeSelfie:'Read it, then tap Yes or No. A Yes needs a quick selfie, sent only to {0} on WhatsApp.',
+ ledePlain:'Read it, then tap Yes or No. Your answer goes back to {0} on WhatsApp.',
+ selfieTitle:'Take a selfie to confirm',openCam:'Open camera',back:'Back',
+ selfieNote:'Your photo is joined to this agreement and sent only to {0}. Nothing is uploaded anywhere else.',
+ cardAlt:'Your signed agreement card with your selfie',
+ share:'Send to WhatsApp',saveImg:'Save the picture',textYes:'Send the Yes as text',retake:'Retake selfie',
+ shareNote:'If the picture doesn\'t go straight into WhatsApp, save it (or press and hold it) and attach it to your Yes message.',
+ makeOwn:'Make my own agreement',
+ noteTick:'Tick every item first. If something is wrong, tap No and the unticked items go with your answer.',
+ noteNoAgain:'Tap No again if WhatsApp did not open.',noteYesAgain:'Tap Yes again if WhatsApp did not open.',
+ noteSaidYes:'You said Yes. You can send it again below.',noteSaidNo:'You said No.',
+ noteDefault:'Tapping opens WhatsApp with your answer ready. Press send to confirm it.',
+ saveBlocked:'Saving was blocked. Press and hold the picture to save it instead.',
+ shareSent:'Sent? {0} now has your Yes with the photo.',
+ shareFail:'This browser can\'t pass the picture to WhatsApp directly. Save it, then tap "Send the Yes as text" and attach the picture in WhatsApp.',
+ between:'Between',and:'{0} and {1}',amount:'Amount',checklist:'Checklist',ref:'Ref',check:'check',selfieAsked:'selfie asked',
+ stYes:'AGREED',stNo:'DECLINED',stWait:'Waiting',
+ mYesShift:'YES. I, {0}, take over from {1}: {2}.',mYesAsk:'YES. I, {0}, answer Yes to {1}: {2}.',mYes:'YES. I, {0}, agree with {1}: {2}.',
+ mNoShift:'NO. I, {0}, do not take over from {1}: {2}.',mNoAsk:'NO. I, {0}, answer No to {1}: {2}.',mNo:'NO. I, {0}, do not agree with {1}: {2}.',
+ mDetails:' Details: {0}',mAllChecks:' All {0} checks confirmed.',mSelfie:' My selfie is attached.',mNotConf:' Not confirmed: {0}.',
+ sumBy:'by {0}',
+ sHi:'Hi {0}, ',sAsk:'please answer Yes or No: {0}.',sAgree:'can we put this in writing? {0}.',sOpen:' Open the link and tap Yes or No',sSelfie:' (a Yes asks for a quick selfie)',
+ cAllChecks:'All {0} checks confirmed: {1}',cBy:'Agreed by {0}',
+ attnH:'For your attention',attnCaps:'FOR YOUR ATTENTION',tLede:'{0} has escalated an agreement with {1} to you.',
+ ack:'Acknowledge',reply:'Reply with a message',attnNote:'Both open WhatsApp to {0} with the reference filled in.',
+ rReason:'Reason',rStatus:'Status',rEsc:'Escalated',rSentTo:'Sent to {0}',
+ stwYes:'Agreed (Yes)',stwNo:'Declined (No)',stwWait:'No answer yet',ackMsg:'Noted. I will deal with it.',
+ makeH:'Agree on it with a tap',makeLede:'Write what you agreed, send the link on WhatsApp, and they answer Yes or No, with a selfie if you ask for one.',
+ fName:'Your name',fPhone:'Your WhatsApp number',fKind:'Kind of agreement',fWho:'With whom?',fWhoPh:'Their name',
+ fAmt:'Amount (R, optional)',opt:'(optional)',fDetails:'Details (optional)',fDetailsPh:'Anything else you both need to remember',
+ fList:'Checklist (optional, one item per line)',fListPh:'Gate locked\nPump running',fListNote:'They must tick every item before they can say Yes.',
+ fSelfie:'Ask for a selfie with their Yes',create:'Create agreement',ready:'Ready to send',sendWa:'Send on WhatsApp',
+ copy:'Copy link',copied:'Copied',copyBlocked:'Copy blocked: use Send',yours:'Your agreements',
+ empty:'Nothing yet. Agreements you create appear here, so you can mark the Yes or No when it arrives on WhatsApp.',
+ chipYes:'Agreed',chipNo:'Declined',chipWait:'Waiting',chipEsc:'Escalated',
+ resend:'Resend',markYes:'Mark yes',markNo:'Mark no',undo:'Undo',escalate:'Escalate',del:'Delete',delAgain:'Tap again to delete',checksN:'{0} checks',
+ escH:'Escalate for attention',eTo:'To (name or role)',eToPh:'Managing director',ePh:'Their WhatsApp number',eWhy:'Reason',
+ r1:'No answer received',r2:'Declined',r3:'Agreed, but not done or not paid',r4:'Dispute about the terms',r5:'Problem found at handover',r6:'Other',
+ eNote:'Your note (optional)',eNotePh:'What you need from them',eSend:'Send for attention',cancel:'Cancel',
+ eHint:'If you leave the number empty, WhatsApp lets you pick the person.',
+ settings:'Settings: the app\'s link',setP:'The link you send must open this page. If you host it on your own site, paste that address here.',setL:'App address',
+ mFrom:'From',mRe:'Re',mWith:'{0} with {1}: {2}',mStatus:'Status',mSent:'sent {0}',mReason:'Reason',mNote:'Note',mView:'View the agreement',
+ kinds:{
+  shift:{n:'Shift handover',w:'Shift handover',wl:'Handover note',ph:'Night shift, pivot 2 and the dam',dl:'Date',list:'Pump running, pressure normal\nGate locked\nDam level checked\nNo incidents to report'},
+  ask:{n:'Own question',w:'Question',wl:'Your question or message',ph:'Do you take over the night shift? Pivot 2 running, gate locked, dam at 60%.',dl:'By when'},
+  loan:{n:'Money loan',w:'Loan of money',wl:'What it\'s for',ph:'Car repairs',dl:'Repay by'},
+  item:{n:'Borrow an item',w:'Borrowed item',wl:'Which item',ph:'Trailer and spare wheel',dl:'Return by'},
+  job:{n:'Job or work',w:'Job to be done',wl:'The job',ph:'Fix the farm gate and paint it',dl:'Done by'},
+  sale:{n:'Sale',w:'Sale',wl:'What is sold',ph:'10 bags of feed',dl:'Pay by'},
+  other:{n:'Promise or other',w:'Agreement',wl:'What\'s agreed',ph:'Meet at the co-op at 8 on Saturday',dl:'By when'}}
+},
+af:{
+ tplH:"My sjablone",tplName:"Stoor as sjabloon (opsioneel)",tplNamePh:"bv. Nagskof Spil 2",tplSave:"Stoor sjabloon",tplSaved:"Gestoor",tplNeed:"Gee eers die sjabloon 'n naam.",tplDel:"Verwyder sjabloon",
+ app:'yesno',tag:'Ooreenkomste met een tik',yes:'Ja',no:'Nee',
+ askAgree:'Stem jy saam?',askTake:'Neem jy oor?',askAns:'Jou antwoord?',
+ titleShift:'{0} gee oor aan jou',titleAsk:'{0} vra jou',titleAgree:'{0} vra of jy saamstem',
+ ledeSelfie:'Lees dit, en tik dan Ja of Nee. \'n Ja vra \'n vinnige selfie, wat net aan {0} op WhatsApp gestuur word.',
+ ledePlain:'Lees dit, en tik dan Ja of Nee. Jou antwoord gaan terug na {0} op WhatsApp.',
+ selfieTitle:'Neem \'n selfie om te bevestig',openCam:'Maak kamera oop',back:'Terug',
+ selfieNote:'Jou foto word aan hierdie ooreenkoms gekoppel en net aan {0} gestuur. Niks word elders opgelaai nie.',
+ cardAlt:'Jou getekende ooreenkomskaart met jou selfie',
+ share:'Stuur na WhatsApp',saveImg:'Stoor die prent',textYes:'Stuur die Ja as teks',retake:'Neem weer \'n selfie',
+ shareNote:'As die prent nie direk na WhatsApp gaan nie, stoor dit (of druk en hou) en heg dit aan jou Ja-boodskap.',
+ makeOwn:'Maak my eie ooreenkoms',
+ noteTick:'Merk eers elke item. As iets verkeerd is, tik Nee en die ongemerkte items gaan saam met jou antwoord.',
+ noteNoAgain:'Tik weer Nee as WhatsApp nie oopgemaak het nie.',noteYesAgain:'Tik weer Ja as WhatsApp nie oopgemaak het nie.',
+ noteSaidYes:'Jy het Ja gesê. Jy kan dit hieronder weer stuur.',noteSaidNo:'Jy het Nee gesê.',
+ noteDefault:'As jy tik, maak WhatsApp oop met jou antwoord gereed. Druk stuur om te bevestig.',
+ saveBlocked:'Stoor is geblokkeer. Druk en hou die prent om dit eerder so te stoor.',
+ shareSent:'Gestuur? {0} het nou jou Ja met die foto.',
+ shareFail:'Hierdie blaaier kan die prent nie direk na WhatsApp stuur nie. Stoor dit, tik dan "Stuur die Ja as teks" en heg die prent in WhatsApp aan.',
+ between:'Tussen',and:'{0} en {1}',amount:'Bedrag',checklist:'Kontrolelys',ref:'Verw',check:'kontrole',selfieAsked:'selfie gevra',
+ stYes:'AKKOORD',stNo:'GEWEIER',stWait:'Wag',
+ mYesShift:'JA. Ek, {0}, neem oor van {1}: {2}.',mYesAsk:'JA. Ek, {0}, antwoord Ja vir {1}: {2}.',mYes:'JA. Ek, {0}, stem saam met {1}: {2}.',
+ mNoShift:'NEE. Ek, {0}, neem nie oor van {1} nie: {2}.',mNoAsk:'NEE. Ek, {0}, antwoord Nee vir {1}: {2}.',mNo:'NEE. Ek, {0}, stem nie saam met {1} nie: {2}.',
+ mDetails:' Besonderhede: {0}',mAllChecks:' Al {0} kontroles bevestig.',mSelfie:' My selfie is aangeheg.',mNotConf:' Nie bevestig nie: {0}.',
+ sumBy:'teen {0}',
+ sHi:'Hallo {0}, ',sAsk:'antwoord asseblief Ja of Nee: {0}.',sAgree:'kan ons dit op skrif sit? {0}.',sOpen:' Maak die skakel oop en tik Ja of Nee',sSelfie:' (\'n Ja vra \'n vinnige selfie)',
+ cAllChecks:'Al {0} kontroles bevestig: {1}',cBy:'Ingestem deur {0}',
+ attnH:'Vir jou aandag',attnCaps:'VIR JOU AANDAG',tLede:'{0} het \'n ooreenkoms met {1} na jou toe verwys.',
+ ack:'Erken',reply:'Antwoord met \'n boodskap',attnNote:'Albei maak WhatsApp na {0} oop met die verwysing ingevul.',
+ rReason:'Rede',rStatus:'Status',rEsc:'Verwys',rSentTo:'Gestuur aan {0}',
+ stwYes:'Ingestem (Ja)',stwNo:'Geweier (Nee)',stwWait:'Nog geen antwoord',ackMsg:'Kennis geneem. Ek sal dit hanteer.',
+ makeH:'Kom ooreen met een tik',makeLede:'Skryf wat julle ooreengekom het, stuur die skakel op WhatsApp, en hulle antwoord Ja of Nee, met \'n selfie as jy daarvoor vra.',
+ fName:'Jou naam',fPhone:'Jou WhatsApp-nommer',fKind:'Soort ooreenkoms',fWho:'Met wie?',fWhoPh:'Hulle naam',
+ fAmt:'Bedrag (R, opsioneel)',opt:'(opsioneel)',fDetails:'Besonderhede (opsioneel)',fDetailsPh:'Enigiets anders wat julle albei moet onthou',
+ fList:'Kontrolelys (opsioneel, een item per reël)',fListPh:'Hek gesluit\nPomp loop',fListNote:'Hulle moet elke item merk voordat hulle Ja kan sê.',
+ fSelfie:'Vra \'n selfie saam met hul Ja',create:'Skep ooreenkoms',ready:'Gereed om te stuur',sendWa:'Stuur op WhatsApp',
+ copy:'Kopieer skakel',copied:'Gekopieer',copyBlocked:'Kopieer geblokkeer: gebruik Stuur',yours:'Jou ooreenkomste',
+ empty:'Nog niks. Ooreenkomste wat jy skep verskyn hier, sodat jy die Ja of Nee kan merk wanneer dit op WhatsApp aankom.',
+ chipYes:'Ingestem',chipNo:'Geweier',chipWait:'Wag',chipEsc:'Verwys',
+ resend:'Stuur weer',markYes:'Merk ja',markNo:'Merk nee',undo:'Ontdoen',escalate:'Verwys hoër op',del:'Vee uit',delAgain:'Tik weer om uit te vee',checksN:'{0} kontroles',
+ escH:'Verwys vir aandag',eTo:'Aan (naam of rol)',eToPh:'Besturende direkteur',ePh:'Hulle WhatsApp-nommer',eWhy:'Rede',
+ r1:'Geen antwoord ontvang',r2:'Geweier',r3:'Ingestem, maar nie gedoen of betaal nie',r4:'Dispuut oor die terme',r5:'Probleem by oorhandiging',r6:'Ander',
+ eNote:'Jou nota (opsioneel)',eNotePh:'Wat jy van hulle nodig het',eSend:'Stuur vir aandag',cancel:'Kanselleer',
+ eHint:'As jy die nommer leeg laat, laat WhatsApp jou die persoon kies.',
+ settings:'Instellings: die app se skakel',setP:'Die skakel wat jy stuur moet hierdie bladsy oopmaak. As jy dit op jou eie webwerf huisves, plak daardie adres hier.',setL:'App-adres',
+ mFrom:'Van',mRe:'Insake',mWith:'{0} met {1}: {2}',mStatus:'Status',mSent:'gestuur {0}',mReason:'Rede',mNote:'Nota',mView:'Sien die ooreenkoms',
+ kinds:{
+  shift:{n:'Skofoorhandiging',w:'Skofoorhandiging',wl:'Oorhandigingsnota',ph:'Nagskof, spil 2 en die dam',dl:'Datum',list:'Pomp loop, druk normaal\nHek gesluit\nDamvlak nagegaan\nGeen voorvalle nie'},
+  ask:{n:'Eie vraag',w:'Vraag',wl:'Jou vraag of boodskap',ph:'Neem jy die nagskof oor? Spil 2 loop, hek gesluit, dam op 60%.',dl:'Teen wanneer'},
+  loan:{n:'Geldlening',w:'Lening van geld',wl:'Waarvoor dit is',ph:'Motorherstelwerk',dl:'Betaal terug teen'},
+  item:{n:'Leen \'n item',w:'Geleende item',wl:'Watter item',ph:'Sleepwa en noodwiel',dl:'Bring terug teen'},
+  job:{n:'Werk of taak',w:'Werk om te doen',wl:'Die werk',ph:'Herstel die plaashek en verf dit',dl:'Klaar teen'},
+  sale:{n:'Verkoping',w:'Verkoping',wl:'Wat verkoop word',ph:'10 sakke voer',dl:'Betaal teen'},
+  other:{n:'Belofte of ander',w:'Ooreenkoms',wl:'Wat ooreengekom is',ph:'Ontmoet Saterdag om 8 by die koöperasie',dl:'Teen wanneer'}}
+},
+es:{
+ tplH:"Mis plantillas",tplName:"Guardar como plantilla (opcional)",tplNamePh:"p. ej. Turno de noche Pívot 2",tplSave:"Guardar plantilla",tplSaved:"Guardada",tplNeed:"Primero ponle un nombre a la plantilla.",tplDel:"Quitar plantilla",
+ app:'yesno',tag:'Acuerdos con un toque',yes:'Sí',no:'No',
+ askAgree:'¿Estás de acuerdo?',askTake:'¿Tomas el relevo?',askAns:'¿Tu respuesta?',
+ titleShift:'{0} te entrega el turno',titleAsk:'{0} te pregunta',titleAgree:'{0} te pide que aceptes',
+ ledeSelfie:'Léelo y toca Sí o No. Un Sí pide una selfie rápida, enviada solo a {0} por WhatsApp.',
+ ledePlain:'Léelo y toca Sí o No. Tu respuesta vuelve a {0} por WhatsApp.',
+ selfieTitle:'Hazte una selfie para confirmar',openCam:'Abrir cámara',back:'Atrás',
+ selfieNote:'Tu foto se une a este acuerdo y se envía solo a {0}. No se sube a ningún otro sitio.',
+ cardAlt:'Tu tarjeta de acuerdo firmada con tu selfie',
+ share:'Enviar a WhatsApp',saveImg:'Guardar la imagen',textYes:'Enviar el Sí como texto',retake:'Repetir selfie',
+ shareNote:'Si la imagen no pasa directamente a WhatsApp, guárdala (o mantén pulsado) y adjúntala a tu mensaje de Sí.',
+ makeOwn:'Crear mi propio acuerdo',
+ noteTick:'Marca primero cada punto. Si algo está mal, toca No y los puntos sin marcar irán con tu respuesta.',
+ noteNoAgain:'Toca No otra vez si WhatsApp no se abrió.',noteYesAgain:'Toca Sí otra vez si WhatsApp no se abrió.',
+ noteSaidYes:'Dijiste Sí. Puedes enviarlo de nuevo abajo.',noteSaidNo:'Dijiste No.',
+ noteDefault:'Al tocar se abre WhatsApp con tu respuesta lista. Pulsa enviar para confirmarla.',
+ saveBlocked:'No se pudo guardar. Mantén pulsada la imagen para guardarla.',
+ shareSent:'¿Enviado? {0} ya tiene tu Sí con la foto.',
+ shareFail:'Este navegador no puede pasar la imagen a WhatsApp directamente. Guárdala, toca "Enviar el Sí como texto" y adjunta la imagen en WhatsApp.',
+ between:'Entre',and:'{0} y {1}',amount:'Importe',checklist:'Lista de control',ref:'Ref',check:'control',selfieAsked:'selfie pedida',
+ stYes:'ACEPTADO',stNo:'RECHAZADO',stWait:'Pendiente',
+ mYesShift:'SÍ. Yo, {0}, tomo el relevo de {1}: {2}.',mYesAsk:'SÍ. Yo, {0}, respondo Sí a {1}: {2}.',mYes:'SÍ. Yo, {0}, estoy de acuerdo con {1}: {2}.',
+ mNoShift:'NO. Yo, {0}, no tomo el relevo de {1}: {2}.',mNoAsk:'NO. Yo, {0}, respondo No a {1}: {2}.',mNo:'NO. Yo, {0}, no estoy de acuerdo con {1}: {2}.',
+ mDetails:' Detalles: {0}',mAllChecks:' Los {0} puntos confirmados.',mSelfie:' Adjunto mi selfie.',mNotConf:' Sin confirmar: {0}.',
+ sumBy:'antes del {0}',
+ sHi:'Hola {0}, ',sAsk:'responde Sí o No, por favor: {0}.',sAgree:'¿lo ponemos por escrito? {0}.',sOpen:' Abre el enlace y toca Sí o No',sSelfie:' (un Sí pide una selfie rápida)',
+ cAllChecks:'Los {0} puntos confirmados: {1}',cBy:'Aceptado por {0}',
+ attnH:'A su atención',attnCaps:'A SU ATENCIÓN',tLede:'{0} te ha escalado un acuerdo con {1}.',
+ ack:'Acusar recibo',reply:'Responder con un mensaje',attnNote:'Ambos abren WhatsApp con {0} y la referencia ya escrita.',
+ rReason:'Motivo',rStatus:'Estado',rEsc:'Escalado',rSentTo:'Enviado a {0}',
+ stwYes:'Aceptado (Sí)',stwNo:'Rechazado (No)',stwWait:'Aún sin respuesta',ackMsg:'Recibido. Me encargo.',
+ makeH:'Acuérdalo con un toque',makeLede:'Escribe lo acordado, envía el enlace por WhatsApp y te responden Sí o No, con selfie si la pides.',
+ fName:'Tu nombre',fPhone:'Tu número de WhatsApp',fKind:'Tipo de acuerdo',fWho:'¿Con quién?',fWhoPh:'Su nombre',
+ fAmt:'Importe (R, opcional)',opt:'(opcional)',fDetails:'Detalles (opcional)',fDetailsPh:'Cualquier otra cosa que ambos deban recordar',
+ fList:'Lista de control (opcional, un punto por línea)',fListPh:'Portón cerrado\nBomba funcionando',fListNote:'Deben marcar cada punto antes de poder decir Sí.',
+ fSelfie:'Pedir una selfie con su Sí',create:'Crear acuerdo',ready:'Listo para enviar',sendWa:'Enviar por WhatsApp',
+ copy:'Copiar enlace',copied:'Copiado',copyBlocked:'Copia bloqueada: usa Enviar',yours:'Tus acuerdos',
+ empty:'Nada todavía. Los acuerdos que crees aparecerán aquí para marcar el Sí o el No cuando llegue por WhatsApp.',
+ chipYes:'Aceptado',chipNo:'Rechazado',chipWait:'Pendiente',chipEsc:'Escalado',
+ resend:'Reenviar',markYes:'Marcar sí',markNo:'Marcar no',undo:'Deshacer',escalate:'Escalar',del:'Borrar',delAgain:'Toca otra vez para borrar',checksN:'{0} puntos',
+ escH:'Escalar a la atención de',eTo:'Para (nombre o cargo)',eToPh:'Director general',ePh:'Su número de WhatsApp',eWhy:'Motivo',
+ r1:'Sin respuesta',r2:'Rechazado',r3:'Aceptado, pero no hecho o no pagado',r4:'Disputa sobre las condiciones',r5:'Problema en la entrega',r6:'Otro',
+ eNote:'Tu nota (opcional)',eNotePh:'Lo que necesitas de ellos',eSend:'Enviar a su atención',cancel:'Cancelar',
+ eHint:'Si dejas el número vacío, WhatsApp te deja elegir a la persona.',
+ settings:'Ajustes: el enlace de la app',setP:'El enlace que envías debe abrir esta página. Si la alojas en tu propio sitio, pega esa dirección aquí.',setL:'Dirección de la app',
+ mFrom:'De',mRe:'Asunto',mWith:'{0} con {1}: {2}',mStatus:'Estado',mSent:'enviado el {0}',mReason:'Motivo',mNote:'Nota',mView:'Ver el acuerdo',
+ kinds:{
+  shift:{n:'Relevo de turno',w:'Relevo de turno',wl:'Nota de entrega',ph:'Turno de noche, pívot 2 y la represa',dl:'Fecha',list:'Bomba funcionando, presión normal\nPortón cerrado\nNivel de la represa revisado\nSin incidentes'},
+  ask:{n:'Pregunta propia',w:'Pregunta',wl:'Tu pregunta o mensaje',ph:'¿Tomas el turno de noche? Pívot 2 funcionando, portón cerrado, represa al 60%.',dl:'Para cuándo'},
+  loan:{n:'Préstamo de dinero',w:'Préstamo de dinero',wl:'Para qué es',ph:'Reparación del coche',dl:'Devolver antes del'},
+  item:{n:'Prestar un objeto',w:'Objeto prestado',wl:'Qué objeto',ph:'Remolque y rueda de repuesto',dl:'Devolver antes del'},
+  job:{n:'Trabajo o tarea',w:'Trabajo por hacer',wl:'El trabajo',ph:'Arreglar y pintar el portón de la finca',dl:'Terminado antes del'},
+  sale:{n:'Venta',w:'Venta',wl:'Qué se vende',ph:'10 sacos de pienso',dl:'Pagar antes del'},
+  other:{n:'Promesa u otro',w:'Acuerdo',wl:'Lo acordado',ph:'Vernos en la cooperativa a las 8 el sábado',dl:'Para cuándo'}}
+},
+fr:{
+ tplH:"Mes modèles",tplName:"Enregistrer comme modèle (facultatif)",tplNamePh:"ex. Équipe de nuit Pivot 2",tplSave:"Enregistrer le modèle",tplSaved:"Enregistré",tplNeed:"Donnez d'abord un nom au modèle.",tplDel:"Supprimer le modèle",
+ app:'yesno',tag:'Des accords en un geste',yes:'Oui',no:'Non',
+ askAgree:'Êtes-vous d\'accord ?',askTake:'Prenez-vous la relève ?',askAns:'Votre réponse ?',
+ titleShift:'{0} vous passe la relève',titleAsk:'{0} vous demande',titleAgree:'{0} vous demande votre accord',
+ ledeSelfie:'Lisez, puis touchez Oui ou Non. Un Oui demande un selfie rapide, envoyé uniquement à {0} sur WhatsApp.',
+ ledePlain:'Lisez, puis touchez Oui ou Non. Votre réponse revient à {0} sur WhatsApp.',
+ selfieTitle:'Prenez un selfie pour confirmer',openCam:'Ouvrir l\'appareil photo',back:'Retour',
+ selfieNote:'Votre photo est jointe à cet accord et envoyée uniquement à {0}. Rien n\'est envoyé ailleurs.',
+ cardAlt:'Votre carte d\'accord signée avec votre selfie',
+ share:'Envoyer sur WhatsApp',saveImg:'Enregistrer l\'image',textYes:'Envoyer le Oui en texte',retake:'Refaire le selfie',
+ shareNote:'Si l\'image ne passe pas directement dans WhatsApp, enregistrez-la (ou appuyez longuement) et joignez-la à votre message Oui.',
+ makeOwn:'Créer mon propre accord',
+ noteTick:'Cochez d\'abord chaque point. Si quelque chose ne va pas, touchez Non : les points non cochés partiront avec votre réponse.',
+ noteNoAgain:'Touchez Non à nouveau si WhatsApp ne s\'est pas ouvert.',noteYesAgain:'Touchez Oui à nouveau si WhatsApp ne s\'est pas ouvert.',
+ noteSaidYes:'Vous avez dit Oui. Vous pouvez le renvoyer ci-dessous.',noteSaidNo:'Vous avez dit Non.',
+ noteDefault:'En touchant, WhatsApp s\'ouvre avec votre réponse prête. Appuyez sur envoyer pour confirmer.',
+ saveBlocked:'Enregistrement bloqué. Appuyez longuement sur l\'image pour l\'enregistrer.',
+ shareSent:'Envoyé ? {0} a maintenant votre Oui avec la photo.',
+ shareFail:'Ce navigateur ne peut pas passer l\'image à WhatsApp directement. Enregistrez-la, touchez « Envoyer le Oui en texte » et joignez l\'image dans WhatsApp.',
+ between:'Entre',and:'{0} et {1}',amount:'Montant',checklist:'Liste de contrôle',ref:'Réf',check:'contrôle',selfieAsked:'selfie demandé',
+ stYes:'ACCEPTÉ',stNo:'REFUSÉ',stWait:'En attente',
+ mYesShift:'OUI. Moi, {0}, je prends la relève de {1} : {2}.',mYesAsk:'OUI. Moi, {0}, je réponds Oui à {1} : {2}.',mYes:'OUI. Moi, {0}, je suis d\'accord avec {1} : {2}.',
+ mNoShift:'NON. Moi, {0}, je ne prends pas la relève de {1} : {2}.',mNoAsk:'NON. Moi, {0}, je réponds Non à {1} : {2}.',mNo:'NON. Moi, {0}, je ne suis pas d\'accord avec {1} : {2}.',
+ mDetails:' Détails : {0}',mAllChecks:' Les {0} points sont confirmés.',mSelfie:' Mon selfie est joint.',mNotConf:' Non confirmé : {0}.',
+ sumBy:'avant le {0}',
+ sHi:'Bonjour {0}, ',sAsk:'merci de répondre Oui ou Non : {0}.',sAgree:'on le met par écrit ? {0}.',sOpen:' Ouvrez le lien et touchez Oui ou Non',sSelfie:' (un Oui demande un selfie rapide)',
+ cAllChecks:'Les {0} points sont confirmés : {1}',cBy:'Accepté par {0}',
+ attnH:'À votre attention',attnCaps:'À VOTRE ATTENTION',tLede:'{0} vous a transmis un accord avec {1}.',
+ ack:'Accuser réception',reply:'Répondre par un message',attnNote:'Les deux ouvrent WhatsApp vers {0} avec la référence déjà remplie.',
+ rReason:'Motif',rStatus:'Statut',rEsc:'Transmis',rSentTo:'Envoyé à {0}',
+ stwYes:'Accepté (Oui)',stwNo:'Refusé (Non)',stwWait:'Pas encore de réponse',ackMsg:'Bien noté. Je m\'en occupe.',
+ makeH:'Mettez-vous d\'accord en un geste',makeLede:'Écrivez ce qui est convenu, envoyez le lien sur WhatsApp, et on vous répond Oui ou Non, avec un selfie si vous le demandez.',
+ fName:'Votre nom',fPhone:'Votre numéro WhatsApp',fKind:'Type d\'accord',fWho:'Avec qui ?',fWhoPh:'Son nom',
+ fAmt:'Montant (R, facultatif)',opt:'(facultatif)',fDetails:'Détails (facultatif)',fDetailsPh:'Tout ce que vous devez retenir tous les deux',
+ fList:'Liste de contrôle (facultatif, un point par ligne)',fListPh:'Portail fermé\nPompe en marche',fListNote:'Il faut cocher chaque point avant de pouvoir dire Oui.',
+ fSelfie:'Demander un selfie avec le Oui',create:'Créer l\'accord',ready:'Prêt à envoyer',sendWa:'Envoyer sur WhatsApp',
+ copy:'Copier le lien',copied:'Copié',copyBlocked:'Copie bloquée : utilisez Envoyer',yours:'Vos accords',
+ empty:'Rien pour l\'instant. Vos accords apparaîtront ici pour noter le Oui ou le Non reçu sur WhatsApp.',
+ chipYes:'Accepté',chipNo:'Refusé',chipWait:'En attente',chipEsc:'Transmis',
+ resend:'Renvoyer',markYes:'Noter oui',markNo:'Noter non',undo:'Annuler',escalate:'Transmettre',del:'Supprimer',delAgain:'Touchez encore pour supprimer',checksN:'{0} points',
+ escH:'Transmettre pour attention',eTo:'À (nom ou fonction)',eToPh:'Directeur général',ePh:'Son numéro WhatsApp',eWhy:'Motif',
+ r1:'Aucune réponse reçue',r2:'Refusé',r3:'Accepté, mais pas fait ou pas payé',r4:'Litige sur les conditions',r5:'Problème lors de la remise',r6:'Autre',
+ eNote:'Votre note (facultatif)',eNotePh:'Ce dont vous avez besoin',eSend:'Envoyer pour attention',cancel:'Annuler',
+ eHint:'Si vous laissez le numéro vide, WhatsApp vous laisse choisir la personne.',
+ settings:'Réglages : le lien de l\'app',setP:'Le lien envoyé doit ouvrir cette page. Si vous l\'hébergez sur votre propre site, collez cette adresse ici.',setL:'Adresse de l\'app',
+ mFrom:'De',mRe:'Objet',mWith:'{0} avec {1} : {2}',mStatus:'Statut',mSent:'envoyé le {0}',mReason:'Motif',mNote:'Note',mView:'Voir l\'accord',
+ kinds:{
+  shift:{n:'Relève d\'équipe',w:'Relève d\'équipe',wl:'Note de relève',ph:'Équipe de nuit, pivot 2 et le barrage',dl:'Date',list:'Pompe en marche, pression normale\nPortail fermé\nNiveau du barrage vérifié\nAucun incident'},
+  ask:{n:'Question libre',w:'Question',wl:'Votre question ou message',ph:'Prends-tu l\'équipe de nuit ? Pivot 2 en marche, portail fermé, barrage à 60 %.',dl:'Pour quand'},
+  loan:{n:'Prêt d\'argent',w:'Prêt d\'argent',wl:'Pour quoi',ph:'Réparation de la voiture',dl:'À rembourser avant le'},
+  item:{n:'Prêt d\'un objet',w:'Objet prêté',wl:'Quel objet',ph:'Remorque et roue de secours',dl:'À rendre avant le'},
+  job:{n:'Travail ou tâche',w:'Travail à faire',wl:'Le travail',ph:'Réparer et peindre le portail de la ferme',dl:'Terminé avant le'},
+  sale:{n:'Vente',w:'Vente',wl:'Ce qui est vendu',ph:'10 sacs d\'aliments',dl:'À payer avant le'},
+  other:{n:'Promesse ou autre',w:'Accord',wl:'Ce qui est convenu',ph:'Rendez-vous à la coopérative samedi à 8 h',dl:'Pour quand'}}
+},
+pt:{
+ tplH:"Meus modelos",tplName:"Salvar como modelo (opcional)",tplNamePh:"ex. Turno da noite Pivô 2",tplSave:"Salvar modelo",tplSaved:"Salvo",tplNeed:"Dê um nome ao modelo primeiro.",tplDel:"Remover modelo",
+ app:'yesno',tag:'Acordos com um toque',yes:'Sim',no:'Não',
+ askAgree:'Você concorda?',askTake:'Você assume o turno?',askAns:'Sua resposta?',
+ titleShift:'{0} passa o turno para você',titleAsk:'{0} pergunta a você',titleAgree:'{0} pede que você concorde',
+ ledeSelfie:'Leia e toque em Sim ou Não. Um Sim pede uma selfie rápida, enviada só para {0} no WhatsApp.',
+ ledePlain:'Leia e toque em Sim ou Não. Sua resposta volta para {0} no WhatsApp.',
+ selfieTitle:'Tire uma selfie para confirmar',openCam:'Abrir câmera',back:'Voltar',
+ selfieNote:'Sua foto é anexada a este acordo e enviada só para {0}. Nada é enviado para outro lugar.',
+ cardAlt:'Seu cartão de acordo assinado com sua selfie',
+ share:'Enviar para o WhatsApp',saveImg:'Salvar a imagem',textYes:'Enviar o Sim como texto',retake:'Tirar outra selfie',
+ shareNote:'Se a imagem não for direto para o WhatsApp, salve-a (ou toque e segure) e anexe à sua mensagem de Sim.',
+ makeOwn:'Criar meu próprio acordo',
+ noteTick:'Marque cada item primeiro. Se algo estiver errado, toque em Não e os itens não marcados vão com a sua resposta.',
+ noteNoAgain:'Toque em Não de novo se o WhatsApp não abriu.',noteYesAgain:'Toque em Sim de novo se o WhatsApp não abriu.',
+ noteSaidYes:'Você disse Sim. Pode enviar de novo abaixo.',noteSaidNo:'Você disse Não.',
+ noteDefault:'Ao tocar, o WhatsApp abre com sua resposta pronta. Toque em enviar para confirmar.',
+ saveBlocked:'O salvamento foi bloqueado. Toque e segure a imagem para salvá-la.',
+ shareSent:'Enviado? {0} agora tem seu Sim com a foto.',
+ shareFail:'Este navegador não consegue passar a imagem para o WhatsApp. Salve-a, toque em "Enviar o Sim como texto" e anexe a imagem no WhatsApp.',
+ between:'Entre',and:'{0} e {1}',amount:'Valor',checklist:'Lista de verificação',ref:'Ref',check:'verificação',selfieAsked:'selfie pedida',
+ stYes:'ACEITO',stNo:'RECUSADO',stWait:'Aguardando',
+ mYesShift:'SIM. Eu, {0}, assumo o turno de {1}: {2}.',mYesAsk:'SIM. Eu, {0}, respondo Sim a {1}: {2}.',mYes:'SIM. Eu, {0}, concordo com {1}: {2}.',
+ mNoShift:'NÃO. Eu, {0}, não assumo o turno de {1}: {2}.',mNoAsk:'NÃO. Eu, {0}, respondo Não a {1}: {2}.',mNo:'NÃO. Eu, {0}, não concordo com {1}: {2}.',
+ mDetails:' Detalhes: {0}',mAllChecks:' Todos os {0} itens confirmados.',mSelfie:' Minha selfie está anexada.',mNotConf:' Não confirmado: {0}.',
+ sumBy:'até {0}',
+ sHi:'Olá {0}, ',sAsk:'responda Sim ou Não, por favor: {0}.',sAgree:'vamos colocar isso por escrito? {0}.',sOpen:' Abra o link e toque em Sim ou Não',sSelfie:' (um Sim pede uma selfie rápida)',
+ cAllChecks:'Todos os {0} itens confirmados: {1}',cBy:'Aceito por {0}',
+ attnH:'À sua atenção',attnCaps:'À SUA ATENÇÃO',tLede:'{0} encaminhou a você um acordo com {1}.',
+ ack:'Confirmar recebimento',reply:'Responder com uma mensagem',attnNote:'Ambos abrem o WhatsApp para {0} com a referência preenchida.',
+ rReason:'Motivo',rStatus:'Situação',rEsc:'Encaminhado',rSentTo:'Enviado para {0}',
+ stwYes:'Aceito (Sim)',stwNo:'Recusado (Não)',stwWait:'Ainda sem resposta',ackMsg:'Anotado. Vou resolver.',
+ makeH:'Combine com um toque',makeLede:'Escreva o que foi combinado, envie o link no WhatsApp e a pessoa responde Sim ou Não, com selfie se você pedir.',
+ fName:'Seu nome',fPhone:'Seu número de WhatsApp',fKind:'Tipo de acordo',fWho:'Com quem?',fWhoPh:'Nome da pessoa',
+ fAmt:'Valor (R, opcional)',opt:'(opcional)',fDetails:'Detalhes (opcional)',fDetailsPh:'Qualquer outra coisa que vocês dois precisam lembrar',
+ fList:'Lista de verificação (opcional, um item por linha)',fListPh:'Portão trancado\nBomba ligada',fListNote:'É preciso marcar cada item antes de dizer Sim.',
+ fSelfie:'Pedir uma selfie com o Sim',create:'Criar acordo',ready:'Pronto para enviar',sendWa:'Enviar no WhatsApp',
+ copy:'Copiar link',copied:'Copiado',copyBlocked:'Cópia bloqueada: use Enviar',yours:'Seus acordos',
+ empty:'Nada ainda. Os acordos que você criar aparecem aqui, para marcar o Sim ou Não quando chegar no WhatsApp.',
+ chipYes:'Aceito',chipNo:'Recusado',chipWait:'Aguardando',chipEsc:'Encaminhado',
+ resend:'Reenviar',markYes:'Marcar sim',markNo:'Marcar não',undo:'Desfazer',escalate:'Encaminhar',del:'Apagar',delAgain:'Toque de novo para apagar',checksN:'{0} itens',
+ escH:'Encaminhar para atenção',eTo:'Para (nome ou cargo)',eToPh:'Diretor-geral',ePh:'Número de WhatsApp',eWhy:'Motivo',
+ r1:'Nenhuma resposta recebida',r2:'Recusado',r3:'Aceito, mas não feito ou não pago',r4:'Disputa sobre as condições',r5:'Problema na entrega',r6:'Outro',
+ eNote:'Sua nota (opcional)',eNotePh:'O que você precisa da pessoa',eSend:'Enviar para atenção',cancel:'Cancelar',
+ eHint:'Se deixar o número em branco, o WhatsApp deixa você escolher a pessoa.',
+ settings:'Configurações: o link do app',setP:'O link enviado deve abrir esta página. Se você hospedar no seu próprio site, cole esse endereço aqui.',setL:'Endereço do app',
+ mFrom:'De',mRe:'Assunto',mWith:'{0} com {1}: {2}',mStatus:'Situação',mSent:'enviado em {0}',mReason:'Motivo',mNote:'Nota',mView:'Ver o acordo',
+ kinds:{
+  shift:{n:'Troca de turno',w:'Troca de turno',wl:'Nota de passagem',ph:'Turno da noite, pivô 2 e a represa',dl:'Data',list:'Bomba ligada, pressão normal\nPortão trancado\nNível da represa verificado\nSem ocorrências'},
+  ask:{n:'Pergunta própria',w:'Pergunta',wl:'Sua pergunta ou mensagem',ph:'Você assume o turno da noite? Pivô 2 ligado, portão trancado, represa a 60%.',dl:'Até quando'},
+  loan:{n:'Empréstimo de dinheiro',w:'Empréstimo de dinheiro',wl:'Para quê',ph:'Conserto do carro',dl:'Devolver até'},
+  item:{n:'Emprestar um item',w:'Item emprestado',wl:'Qual item',ph:'Reboque e estepe',dl:'Devolver até'},
+  job:{n:'Trabalho ou serviço',w:'Serviço a fazer',wl:'O serviço',ph:'Consertar e pintar o portão da fazenda',dl:'Pronto até'},
+  sale:{n:'Venda',w:'Venda',wl:'O que é vendido',ph:'10 sacos de ração',dl:'Pagar até'},
+  other:{n:'Promessa ou outro',w:'Acordo',wl:'O que foi combinado',ph:'Encontro na cooperativa às 8 no sábado',dl:'Até quando'}}
+},
+de:{
+ tplH:"Meine Vorlagen",tplName:"Als Vorlage speichern (optional)",tplNamePh:"z. B. Nachtschicht Pivot 2",tplSave:"Vorlage speichern",tplSaved:"Gespeichert",tplNeed:"Geben Sie der Vorlage zuerst einen Namen.",tplDel:"Vorlage entfernen",
+ app:'yesno',tag:'Vereinbarungen mit einem Tipp',yes:'Ja',no:'Nein',
+ askAgree:'Sind Sie einverstanden?',askTake:'Übernehmen Sie?',askAns:'Ihre Antwort?',
+ titleShift:'{0} übergibt an Sie',titleAsk:'{0} fragt Sie',titleAgree:'{0} bittet um Ihre Zustimmung',
+ ledeSelfie:'Lesen Sie es und tippen Sie Ja oder Nein. Ein Ja verlangt ein kurzes Selfie, das nur an {0} per WhatsApp geht.',
+ ledePlain:'Lesen Sie es und tippen Sie Ja oder Nein. Ihre Antwort geht per WhatsApp an {0} zurück.',
+ selfieTitle:'Machen Sie zur Bestätigung ein Selfie',openCam:'Kamera öffnen',back:'Zurück',
+ selfieNote:'Ihr Foto wird mit dieser Vereinbarung verbunden und nur an {0} gesendet. Nichts wird anderswo hochgeladen.',
+ cardAlt:'Ihre unterschriebene Vereinbarungskarte mit Selfie',
+ share:'An WhatsApp senden',saveImg:'Bild speichern',textYes:'Ja als Text senden',retake:'Selfie wiederholen',
+ shareNote:'Wenn das Bild nicht direkt in WhatsApp landet, speichern Sie es (oder lange drücken) und hängen Sie es an Ihre Ja-Nachricht an.',
+ makeOwn:'Eigene Vereinbarung erstellen',
+ noteTick:'Haken Sie zuerst jeden Punkt ab. Stimmt etwas nicht, tippen Sie Nein; die offenen Punkte gehen mit Ihrer Antwort mit.',
+ noteNoAgain:'Tippen Sie erneut auf Nein, falls WhatsApp sich nicht geöffnet hat.',noteYesAgain:'Tippen Sie erneut auf Ja, falls WhatsApp sich nicht geöffnet hat.',
+ noteSaidYes:'Sie haben Ja gesagt. Sie können es unten erneut senden.',noteSaidNo:'Sie haben Nein gesagt.',
+ noteDefault:'Beim Tippen öffnet sich WhatsApp mit Ihrer Antwort. Drücken Sie Senden, um zu bestätigen.',
+ saveBlocked:'Speichern blockiert. Drücken Sie lange auf das Bild, um es zu speichern.',
+ shareSent:'Gesendet? {0} hat jetzt Ihr Ja mit Foto.',
+ shareFail:'Dieser Browser kann das Bild nicht direkt an WhatsApp geben. Speichern Sie es, tippen Sie „Ja als Text senden“ und hängen Sie das Bild in WhatsApp an.',
+ between:'Zwischen',and:'{0} und {1}',amount:'Betrag',checklist:'Checkliste',ref:'Ref',check:'Prüfcode',selfieAsked:'Selfie verlangt',
+ stYes:'ZUGESTIMMT',stNo:'ABGELEHNT',stWait:'Offen',
+ mYesShift:'JA. Ich, {0}, übernehme von {1}: {2}.',mYesAsk:'JA. Ich, {0}, antworte {1} mit Ja: {2}.',mYes:'JA. Ich, {0}, bin mit {1} einverstanden: {2}.',
+ mNoShift:'NEIN. Ich, {0}, übernehme nicht von {1}: {2}.',mNoAsk:'NEIN. Ich, {0}, antworte {1} mit Nein: {2}.',mNo:'NEIN. Ich, {0}, bin mit {1} nicht einverstanden: {2}.',
+ mDetails:' Details: {0}',mAllChecks:' Alle {0} Punkte bestätigt.',mSelfie:' Mein Selfie ist angehängt.',mNotConf:' Nicht bestätigt: {0}.',
+ sumBy:'bis {0}',
+ sHi:'Hallo {0}, ',sAsk:'bitte antworte mit Ja oder Nein: {0}.',sAgree:'halten wir das schriftlich fest? {0}.',sOpen:' Öffne den Link und tippe Ja oder Nein',sSelfie:' (ein Ja verlangt ein kurzes Selfie)',
+ cAllChecks:'Alle {0} Punkte bestätigt: {1}',cBy:'Zugestimmt von {0}',
+ attnH:'Zur Kenntnisnahme',attnCaps:'ZUR KENNTNISNAHME',tLede:'{0} hat Ihnen eine Vereinbarung mit {1} weitergeleitet.',
+ ack:'Bestätigen',reply:'Mit Nachricht antworten',attnNote:'Beide öffnen WhatsApp an {0} mit eingetragener Referenz.',
+ rReason:'Grund',rStatus:'Status',rEsc:'Weitergeleitet',rSentTo:'Gesendet an {0}',
+ stwYes:'Zugestimmt (Ja)',stwNo:'Abgelehnt (Nein)',stwWait:'Noch keine Antwort',ackMsg:'Zur Kenntnis genommen. Ich kümmere mich darum.',
+ makeH:'Mit einem Tipp vereinbart',makeLede:'Schreiben Sie auf, was vereinbart ist, senden Sie den Link per WhatsApp, und die andere Person antwortet Ja oder Nein, auf Wunsch mit Selfie.',
+ fName:'Ihr Name',fPhone:'Ihre WhatsApp-Nummer',fKind:'Art der Vereinbarung',fWho:'Mit wem?',fWhoPh:'Name',
+ fAmt:'Betrag (R, optional)',opt:'(optional)',fDetails:'Details (optional)',fDetailsPh:'Alles, was Sie beide sonst noch wissen müssen',
+ fList:'Checkliste (optional, ein Punkt pro Zeile)',fListPh:'Tor abgeschlossen\nPumpe läuft',fListNote:'Jeder Punkt muss abgehakt sein, bevor Ja möglich ist.',
+ fSelfie:'Selfie zum Ja verlangen',create:'Vereinbarung erstellen',ready:'Bereit zum Senden',sendWa:'Per WhatsApp senden',
+ copy:'Link kopieren',copied:'Kopiert',copyBlocked:'Kopieren blockiert: Senden nutzen',yours:'Ihre Vereinbarungen',
+ empty:'Noch nichts. Ihre Vereinbarungen erscheinen hier, damit Sie Ja oder Nein eintragen können, wenn es per WhatsApp kommt.',
+ chipYes:'Zugestimmt',chipNo:'Abgelehnt',chipWait:'Offen',chipEsc:'Weitergeleitet',
+ resend:'Erneut senden',markYes:'Ja eintragen',markNo:'Nein eintragen',undo:'Rückgängig',escalate:'Weiterleiten',del:'Löschen',delAgain:'Nochmals tippen zum Löschen',checksN:'{0} Punkte',
+ escH:'Zur Kenntnisnahme weiterleiten',eTo:'An (Name oder Funktion)',eToPh:'Geschäftsführer',ePh:'WhatsApp-Nummer',eWhy:'Grund',
+ r1:'Keine Antwort erhalten',r2:'Abgelehnt',r3:'Zugestimmt, aber nicht erledigt oder nicht bezahlt',r4:'Streit über die Bedingungen',r5:'Problem bei der Übergabe',r6:'Sonstiges',
+ eNote:'Ihre Notiz (optional)',eNotePh:'Was Sie von der Person brauchen',eSend:'Zur Kenntnisnahme senden',cancel:'Abbrechen',
+ eHint:'Wenn Sie die Nummer leer lassen, können Sie die Person in WhatsApp auswählen.',
+ settings:'Einstellungen: Link der App',setP:'Der gesendete Link muss diese Seite öffnen. Wenn Sie sie auf Ihrer eigenen Website betreiben, fügen Sie die Adresse hier ein.',setL:'App-Adresse',
+ mFrom:'Von',mRe:'Betreff',mWith:'{0} mit {1}: {2}',mStatus:'Status',mSent:'gesendet am {0}',mReason:'Grund',mNote:'Notiz',mView:'Vereinbarung ansehen',
+ kinds:{
+  shift:{n:'Schichtübergabe',w:'Schichtübergabe',wl:'Übergabenotiz',ph:'Nachtschicht, Pivot 2 und der Damm',dl:'Datum',list:'Pumpe läuft, Druck normal\nTor abgeschlossen\nDammpegel geprüft\nKeine Vorfälle'},
+  ask:{n:'Eigene Frage',w:'Frage',wl:'Ihre Frage oder Nachricht',ph:'Übernimmst du die Nachtschicht? Pivot 2 läuft, Tor zu, Damm bei 60 %.',dl:'Bis wann'},
+  loan:{n:'Geld leihen',w:'Geldleihe',wl:'Wofür',ph:'Autoreparatur',dl:'Zurückzahlen bis'},
+  item:{n:'Etwas ausleihen',w:'Geliehener Gegenstand',wl:'Welcher Gegenstand',ph:'Anhänger und Ersatzrad',dl:'Zurückgeben bis'},
+  job:{n:'Arbeit oder Auftrag',w:'Zu erledigende Arbeit',wl:'Die Arbeit',ph:'Hoftor reparieren und streichen',dl:'Fertig bis'},
+  sale:{n:'Verkauf',w:'Verkauf',wl:'Was verkauft wird',ph:'10 Sack Futter',dl:'Bezahlen bis'},
+  other:{n:'Versprechen oder Sonstiges',w:'Vereinbarung',wl:'Was vereinbart ist',ph:'Treffen am Samstag um 8 bei der Genossenschaft',dl:'Bis wann'}}
+},
+zh:{
+ tplH:"我的模板",tplName:"另存为模板（可选）",tplNamePh:"例如：2号喷灌机夜班",tplSave:"保存模板",tplSaved:"已保存",tplNeed:"请先给模板起个名字。",tplDel:"删除模板",
+ app:'yesno',tag:'一键达成协议',yes:'是',no:'否',
+ askAgree:'你同意吗？',askTake:'你接班吗？',askAns:'你的回答？',
+ titleShift:'{0} 向你交接',titleAsk:'{0} 问你',titleAgree:'{0} 请你同意',
+ ledeSelfie:'请阅读后点"是"或"否"。选"是"需要拍一张自拍，只通过 WhatsApp 发给 {0}。',
+ ledePlain:'请阅读后点"是"或"否"。你的回答会通过 WhatsApp 发回给 {0}。',
+ selfieTitle:'拍一张自拍以确认',openCam:'打开相机',back:'返回',
+ selfieNote:'你的照片会附在这份协议上，只发给 {0}，不会上传到其他任何地方。',
+ cardAlt:'带有你自拍的已签署协议卡',
+ share:'发送到 WhatsApp',saveImg:'保存图片',textYes:'以文字发送"是"',retake:'重新自拍',
+ shareNote:'如果图片没有直接进入 WhatsApp，请保存图片（或长按），再附加到你的"是"消息中。',
+ makeOwn:'创建我自己的协议',
+ noteTick:'请先勾选每一项。如有问题，请点"否"，未勾选的项目会随你的回答一起发送。',
+ noteNoAgain:'如果 WhatsApp 没有打开，请再点一次"否"。',noteYesAgain:'如果 WhatsApp 没有打开，请再点一次"是"。',
+ noteSaidYes:'你已回答"是"。可以在下方再次发送。',noteSaidNo:'你已回答"否"。',
+ noteDefault:'点击后会打开 WhatsApp 并准备好你的回答。按发送即可确认。',
+ saveBlocked:'保存被阻止。请长按图片进行保存。',
+ shareSent:'已发送？{0} 现在已收到你带照片的"是"。',
+ shareFail:'此浏览器无法直接把图片传给 WhatsApp。请先保存图片，再点"以文字发送"是""，然后在 WhatsApp 中附上图片。',
+ between:'双方',and:'{0} 和 {1}',amount:'金额',checklist:'检查清单',ref:'编号',check:'校验',selfieAsked:'需要自拍',
+ stYes:'已同意',stNo:'已拒绝',stWait:'等待中',
+ mYesShift:'是。我，{0}，从 {1} 处接班：{2}。',mYesAsk:'是。我，{0}，回答 {1}：是。{2}。',mYes:'是。我，{0}，同意 {1}：{2}。',
+ mNoShift:'否。我，{0}，不从 {1} 处接班：{2}。',mNoAsk:'否。我，{0}，回答 {1}：否。{2}。',mNo:'否。我，{0}，不同意 {1}：{2}。',
+ mDetails:' 详情：{0}',mAllChecks:' 全部 {0} 项已确认。',mSelfie:' 已附上我的自拍。',mNotConf:' 未确认：{0}。',
+ sumBy:'截止 {0}',
+ sHi:'{0} 你好，',sAsk:'请回答是或否：{0}。',sAgree:'我们把这个写下来好吗？{0}。',sOpen:' 打开链接，点"是"或"否"',sSelfie:'（选"是"需要快速自拍）',
+ cAllChecks:'全部 {0} 项已确认：{1}',cBy:'同意人：{0}',
+ attnH:'请您关注',attnCaps:'请您关注',tLede:'{0} 将一份与 {1} 的协议转交给您。',
+ ack:'确认收到',reply:'回复消息',attnNote:'两者都会打开发给 {0} 的 WhatsApp，并已填好编号。',
+ rReason:'原因',rStatus:'状态',rEsc:'转交日期',rSentTo:'发送给 {0}',
+ stwYes:'已同意（是）',stwNo:'已拒绝（否）',stwWait:'尚未回复',ackMsg:'已知悉，我会处理。',
+ makeH:'一键达成协议',makeLede:'写下你们约定的内容，通过 WhatsApp 发送链接，对方回答"是"或"否"，如有需要还可附自拍。',
+ fName:'你的名字',fPhone:'你的 WhatsApp 号码',fKind:'协议类型',fWho:'和谁？',fWhoPh:'对方姓名',
+ fAmt:'金额（R，可选）',opt:'（可选）',fDetails:'详情（可选）',fDetailsPh:'双方需要记住的其他事项',
+ fList:'检查清单（可选，每行一项）',fListPh:'大门已锁\n水泵运行中',fListNote:'对方必须勾选每一项才能回答"是"。',
+ fSelfie:'要求对方回答"是"时自拍',create:'创建协议',ready:'可以发送了',sendWa:'通过 WhatsApp 发送',
+ copy:'复制链接',copied:'已复制',copyBlocked:'无法复制：请用发送',yours:'你的协议',
+ empty:'暂无内容。你创建的协议会显示在这里，收到 WhatsApp 回复后可标记"是"或"否"。',
+ chipYes:'已同意',chipNo:'已拒绝',chipWait:'等待中',chipEsc:'已转交',
+ resend:'重新发送',markYes:'标记为是',markNo:'标记为否',undo:'撤销',escalate:'上报',del:'删除',delAgain:'再点一次删除',checksN:'{0} 项检查',
+ escH:'上报以引起关注',eTo:'发给（姓名或职位）',eToPh:'总经理',ePh:'对方 WhatsApp 号码',eWhy:'原因',
+ r1:'未收到回复',r2:'已拒绝',r3:'已同意但未完成或未付款',r4:'对条款有争议',r5:'交接时发现问题',r6:'其他',
+ eNote:'你的备注（可选）',eNotePh:'你需要对方做什么',eSend:'发送以引起关注',cancel:'取消',
+ eHint:'如果号码留空，WhatsApp 会让你选择联系人。',
+ settings:'设置：应用链接',setP:'你发送的链接必须能打开此页面。如果放在你自己的网站上，请在此粘贴该地址。',setL:'应用地址',
+ mFrom:'来自',mRe:'事由',mWith:'{0}，对方 {1}：{2}',mStatus:'状态',mSent:'发送于 {0}',mReason:'原因',mNote:'备注',mView:'查看协议',
+ kinds:{
+  shift:{n:'交接班',w:'交接班',wl:'交接说明',ph:'夜班，2号喷灌机和水坝',dl:'日期',list:'水泵运行中，压力正常\n大门已锁\n水坝水位已检查\n无异常情况'},
+  ask:{n:'自定义问题',w:'问题',wl:'你的问题或消息',ph:'你接夜班吗？2号喷灌机运行中，大门已锁，水坝60%。',dl:'截止时间'},
+  loan:{n:'借钱',w:'借款',wl:'用途',ph:'修车',dl:'还款日期'},
+  item:{n:'借物品',w:'借出物品',wl:'什么物品',ph:'拖车和备胎',dl:'归还日期'},
+  job:{n:'工作或任务',w:'待完成的工作',wl:'工作内容',ph:'修好农场大门并刷漆',dl:'完成日期'},
+  sale:{n:'买卖',w:'买卖',wl:'出售的物品',ph:'10袋饲料',dl:'付款日期'},
+  other:{n:'承诺或其他',w:'协议',wl:'约定的内容',ph:'周六8点在合作社见面',dl:'截止时间'}}
+},
+hi:{
+ tplH:"मेरे टेम्पलेट",tplName:"टेम्पलेट के रूप में सेव करें (वैकल्पिक)",tplNamePh:"जैसे: रात की शिफ़्ट पिवट 2",tplSave:"टेम्पलेट सेव करें",tplSaved:"सेव हो गया",tplNeed:"पहले टेम्पलेट का नाम दें।",tplDel:"टेम्पलेट हटाएँ",
+ app:'yesno',tag:'एक टैप में समझौते',yes:'हाँ',no:'ना',
+ askAgree:'क्या आप सहमत हैं?',askTake:'क्या आप ज़िम्मेदारी लेंगे?',askAns:'आपका जवाब?',
+ titleShift:'{0} आपको शिफ़्ट सौंप रहे हैं',titleAsk:'{0} आपसे पूछ रहे हैं',titleAgree:'{0} आपकी सहमति चाहते हैं',
+ ledeSelfie:'पढ़ें, फिर हाँ या ना पर टैप करें। हाँ के साथ एक छोटी सेल्फ़ी चाहिए, जो सिर्फ़ {0} को WhatsApp पर जाएगी।',
+ ledePlain:'पढ़ें, फिर हाँ या ना पर टैप करें। आपका जवाब WhatsApp पर {0} को वापस जाएगा।',
+ selfieTitle:'पुष्टि के लिए सेल्फ़ी लें',openCam:'कैमरा खोलें',back:'वापस',
+ selfieNote:'आपकी फ़ोटो इस समझौते से जुड़ती है और सिर्फ़ {0} को भेजी जाती है। कहीं और कुछ भी अपलोड नहीं होता।',
+ cardAlt:'आपकी सेल्फ़ी के साथ हस्ताक्षरित समझौता कार्ड',
+ share:'WhatsApp पर भेजें',saveImg:'तस्वीर सेव करें',textYes:'हाँ को टेक्स्ट में भेजें',retake:'फिर से सेल्फ़ी लें',
+ shareNote:'अगर तस्वीर सीधे WhatsApp में न जाए, तो उसे सेव करें (या दबाकर रखें) और अपने हाँ वाले संदेश के साथ जोड़ें।',
+ makeOwn:'अपना समझौता बनाएँ',
+ noteTick:'पहले हर बिंदु पर टिक करें। अगर कुछ गलत है, तो ना पर टैप करें; बिना टिक वाले बिंदु आपके जवाब के साथ जाएँगे।',
+ noteNoAgain:'अगर WhatsApp नहीं खुला तो फिर से ना पर टैप करें।',noteYesAgain:'अगर WhatsApp नहीं खुला तो फिर से हाँ पर टैप करें।',
+ noteSaidYes:'आपने हाँ कहा। आप इसे नीचे से फिर भेज सकते हैं।',noteSaidNo:'आपने ना कहा।',
+ noteDefault:'टैप करने पर WhatsApp आपके जवाब के साथ खुलेगा। पुष्टि के लिए भेजें दबाएँ।',
+ saveBlocked:'सेव करना रोका गया। तस्वीर को दबाकर रखें और सेव करें।',
+ shareSent:'भेज दिया? अब {0} के पास फ़ोटो के साथ आपका हाँ है।',
+ shareFail:'यह ब्राउज़र तस्वीर सीधे WhatsApp को नहीं दे सकता। उसे सेव करें, "हाँ को टेक्स्ट में भेजें" पर टैप करें और WhatsApp में तस्वीर जोड़ें।',
+ between:'के बीच',and:'{0} और {1}',amount:'राशि',checklist:'जाँच सूची',ref:'संदर्भ',check:'जाँच',selfieAsked:'सेल्फ़ी माँगी गई',
+ stYes:'सहमत',stNo:'अस्वीकार',stWait:'प्रतीक्षा',
+ mYesShift:'हाँ। मैं, {0}, {1} से ज़िम्मेदारी लेता/लेती हूँ: {2}।',mYesAsk:'हाँ। मैं, {0}, {1} को हाँ में जवाब देता/देती हूँ: {2}।',mYes:'हाँ। मैं, {0}, {1} से सहमत हूँ: {2}।',
+ mNoShift:'ना। मैं, {0}, {1} से ज़िम्मेदारी नहीं लेता/लेती: {2}।',mNoAsk:'ना। मैं, {0}, {1} को ना में जवाब देता/देती हूँ: {2}।',mNo:'ना। मैं, {0}, {1} से सहमत नहीं हूँ: {2}।',
+ mDetails:' विवरण: {0}',mAllChecks:' सभी {0} बिंदुओं की पुष्टि हुई।',mSelfie:' मेरी सेल्फ़ी संलग्न है।',mNotConf:' पुष्टि नहीं हुई: {0}।',
+ sumBy:'{0} तक',
+ sHi:'नमस्ते {0}, ',sAsk:'कृपया हाँ या ना में जवाब दें: {0}।',sAgree:'क्या हम इसे लिखित में रखें? {0}।',sOpen:' लिंक खोलें और हाँ या ना पर टैप करें',sSelfie:' (हाँ के साथ छोटी सेल्फ़ी चाहिए)',
+ cAllChecks:'सभी {0} बिंदुओं की पुष्टि हुई: {1}',cBy:'{0} द्वारा सहमति',
+ attnH:'आपके ध्यानार्थ',attnCaps:'आपके ध्यानार्थ',tLede:'{0} ने {1} के साथ एक समझौता आपको आगे भेजा है।',
+ ack:'प्राप्ति की पुष्टि करें',reply:'संदेश से जवाब दें',attnNote:'दोनों बटन संदर्भ भरकर {0} को WhatsApp खोलते हैं।',
+ rReason:'कारण',rStatus:'स्थिति',rEsc:'आगे भेजा गया',rSentTo:'{0} को भेजा गया',
+ stwYes:'सहमत (हाँ)',stwNo:'अस्वीकार (ना)',stwWait:'अभी कोई जवाब नहीं',ackMsg:'नोट कर लिया। मैं इसे देखूँगा/देखूँगी।',
+ makeH:'एक टैप में सहमति',makeLede:'जो तय हुआ वह लिखें, WhatsApp पर लिंक भेजें, और वे हाँ या ना में जवाब दें, आप चाहें तो सेल्फ़ी के साथ।',
+ fName:'आपका नाम',fPhone:'आपका WhatsApp नंबर',fKind:'समझौते का प्रकार',fWho:'किसके साथ?',fWhoPh:'उनका नाम',
+ fAmt:'राशि (R, वैकल्पिक)',opt:'(वैकल्पिक)',fDetails:'विवरण (वैकल्पिक)',fDetailsPh:'और कुछ भी जो दोनों को याद रखना है',
+ fList:'जाँच सूची (वैकल्पिक, हर पंक्ति में एक बिंदु)',fListPh:'गेट बंद\nपंप चालू',fListNote:'हाँ कहने से पहले उन्हें हर बिंदु पर टिक करना होगा।',
+ fSelfie:'हाँ के साथ सेल्फ़ी माँगें',create:'समझौता बनाएँ',ready:'भेजने के लिए तैयार',sendWa:'WhatsApp पर भेजें',
+ copy:'लिंक कॉपी करें',copied:'कॉपी हो गया',copyBlocked:'कॉपी रुका: भेजें का उपयोग करें',yours:'आपके समझौते',
+ empty:'अभी कुछ नहीं। आपके बनाए समझौते यहाँ दिखेंगे, ताकि WhatsApp पर जवाब आने पर आप हाँ या ना दर्ज कर सकें।',
+ chipYes:'सहमत',chipNo:'अस्वीकार',chipWait:'प्रतीक्षा',chipEsc:'आगे भेजा',
+ resend:'फिर भेजें',markYes:'हाँ दर्ज करें',markNo:'ना दर्ज करें',undo:'पूर्ववत करें',escalate:'आगे भेजें',del:'हटाएँ',delAgain:'हटाने के लिए फिर टैप करें',checksN:'{0} बिंदु',
+ escH:'ध्यानार्थ आगे भेजें',eTo:'किसे (नाम या पद)',eToPh:'प्रबंध निदेशक',ePh:'उनका WhatsApp नंबर',eWhy:'कारण',
+ r1:'कोई जवाब नहीं मिला',r2:'अस्वीकार',r3:'सहमत, पर काम या भुगतान नहीं हुआ',r4:'शर्तों पर विवाद',r5:'हस्तांतरण में समस्या मिली',r6:'अन्य',
+ eNote:'आपका नोट (वैकल्पिक)',eNotePh:'आपको उनसे क्या चाहिए',eSend:'ध्यानार्थ भेजें',cancel:'रद्द करें',
+ eHint:'नंबर खाली छोड़ने पर WhatsApp आपको व्यक्ति चुनने देगा।',
+ settings:'सेटिंग्स: ऐप का लिंक',setP:'आपका भेजा लिंक यही पेज खोलना चाहिए। अगर आप इसे अपनी वेबसाइट पर रखते हैं, तो वह पता यहाँ डालें।',setL:'ऐप का पता',
+ mFrom:'प्रेषक',mRe:'विषय',mWith:'{0}, {1} के साथ: {2}',mStatus:'स्थिति',mSent:'{0} को भेजा',mReason:'कारण',mNote:'नोट',mView:'समझौता देखें',
+ kinds:{
+  shift:{n:'शिफ़्ट हस्तांतरण',w:'शिफ़्ट हस्तांतरण',wl:'हस्तांतरण नोट',ph:'रात की शिफ़्ट, पिवट 2 और बाँध',dl:'तारीख',list:'पंप चालू, दबाव सामान्य\nगेट बंद\nबाँध का जलस्तर जाँचा\nकोई घटना नहीं'},
+  ask:{n:'अपना सवाल',w:'सवाल',wl:'आपका सवाल या संदेश',ph:'क्या आप रात की शिफ़्ट लेंगे? पिवट 2 चालू, गेट बंद, बाँध 60% पर।',dl:'कब तक'},
+  loan:{n:'पैसे उधार',w:'पैसे का उधार',wl:'किस लिए',ph:'कार की मरम्मत',dl:'लौटाने की तारीख'},
+  item:{n:'चीज़ उधार',w:'उधार ली गई चीज़',wl:'कौन सी चीज़',ph:'ट्रेलर और स्पेयर पहिया',dl:'लौटाने की तारीख'},
+  job:{n:'काम',w:'करने का काम',wl:'काम',ph:'खेत का गेट ठीक करके रंगना',dl:'पूरा होने की तारीख'},
+  sale:{n:'बिक्री',w:'बिक्री',wl:'क्या बेचा गया',ph:'चारे की 10 बोरियाँ',dl:'भुगतान की तारीख'},
+  other:{n:'वादा या अन्य',w:'समझौता',wl:'क्या तय हुआ',ph:'शनिवार 8 बजे सहकारी समिति पर मिलना',dl:'कब तक'}}
+},
+ar:{
+ tplH:"قوالبي",tplName:"احفظ كقالب (اختياري)",tplNamePh:"مثال: المناوبة الليلية المرشة 2",tplSave:"احفظ القالب",tplSaved:"تم الحفظ",tplNeed:"سمِّ القالب أولًا.",tplDel:"احذف القالب",
+ app:'yesno',tag:'اتفاقات بلمسة واحدة',yes:'نعم',no:'لا',
+ askAgree:'هل توافق؟',askTake:'هل تستلم المناوبة؟',askAns:'ما إجابتك؟',
+ titleShift:'{0} يسلّمك المناوبة',titleAsk:'{0} يسألك',titleAgree:'{0} يطلب موافقتك',
+ ledeSelfie:'اقرأ ثم اضغط نعم أو لا. الإجابة بنعم تتطلب صورة سيلفي سريعة تُرسل إلى {0} فقط عبر واتساب.',
+ ledePlain:'اقرأ ثم اضغط نعم أو لا. تعود إجابتك إلى {0} عبر واتساب.',
+ selfieTitle:'التقط صورة سيلفي للتأكيد',openCam:'افتح الكاميرا',back:'رجوع',
+ selfieNote:'تُرفق صورتك بهذا الاتفاق وتُرسل إلى {0} فقط. لا يُرفع أي شيء إلى مكان آخر.',
+ cardAlt:'بطاقة الاتفاق الموقّعة مع صورتك',
+ share:'أرسل إلى واتساب',saveImg:'احفظ الصورة',textYes:'أرسل نعم كنص',retake:'أعد التقاط السيلفي',
+ shareNote:'إذا لم تنتقل الصورة مباشرة إلى واتساب، احفظها (أو اضغط عليها مطولًا) وأرفقها برسالة نعم.',
+ makeOwn:'أنشئ اتفاقي الخاص',
+ noteTick:'ضع علامة على كل بند أولًا. إذا كان هناك خطأ، اضغط لا وستُرسل البنود غير المؤشرة مع إجابتك.',
+ noteNoAgain:'اضغط لا مرة أخرى إذا لم يُفتح واتساب.',noteYesAgain:'اضغط نعم مرة أخرى إذا لم يُفتح واتساب.',
+ noteSaidYes:'أجبت بنعم. يمكنك إرسالها مرة أخرى بالأسفل.',noteSaidNo:'أجبت بلا.',
+ noteDefault:'عند الضغط يُفتح واتساب وإجابتك جاهزة. اضغط إرسال للتأكيد.',
+ saveBlocked:'تم منع الحفظ. اضغط مطولًا على الصورة لحفظها.',
+ shareSent:'هل أُرسلت؟ لدى {0} الآن موافقتك مع الصورة.',
+ shareFail:'لا يستطيع هذا المتصفح تمرير الصورة إلى واتساب مباشرة. احفظها، ثم اضغط "أرسل نعم كنص" وأرفق الصورة في واتساب.',
+ between:'بين',and:'{0} و{1}',amount:'المبلغ',checklist:'قائمة التحقق',ref:'المرجع',check:'رمز التحقق',selfieAsked:'سيلفي مطلوب',
+ stYes:'موافق',stNo:'مرفوض',stWait:'بانتظار الرد',
+ mYesShift:'نعم. أنا، {0}، أستلم المناوبة من {1}: {2}.',mYesAsk:'نعم. أنا، {0}، أجيب {1} بنعم: {2}.',mYes:'نعم. أنا، {0}، أوافق مع {1}: {2}.',
+ mNoShift:'لا. أنا، {0}، لا أستلم المناوبة من {1}: {2}.',mNoAsk:'لا. أنا، {0}، أجيب {1} بلا: {2}.',mNo:'لا. أنا، {0}، لا أوافق مع {1}: {2}.',
+ mDetails:' التفاصيل: {0}',mAllChecks:' تم تأكيد جميع البنود ({0}).',mSelfie:' صورتي مرفقة.',mNotConf:' غير مؤكد: {0}.',
+ sumBy:'قبل {0}',
+ sHi:'مرحبًا {0}، ',sAsk:'أجب بنعم أو لا من فضلك: {0}.',sAgree:'هل نوثّق هذا كتابيًا؟ {0}.',sOpen:' افتح الرابط واضغط نعم أو لا',sSelfie:' (الإجابة بنعم تتطلب سيلفي سريعًا)',
+ cAllChecks:'تم تأكيد جميع البنود ({0}): {1}',cBy:'وافق عليه {0}',
+ attnH:'لعنايتكم',attnCaps:'لعنايتكم',tLede:'أحال إليك {0} اتفاقًا مع {1}.',
+ ack:'تأكيد الاستلام',reply:'الرد برسالة',attnNote:'كلاهما يفتح واتساب إلى {0} مع كتابة المرجع.',
+ rReason:'السبب',rStatus:'الحالة',rEsc:'تاريخ الإحالة',rSentTo:'أُرسل إلى {0}',
+ stwYes:'موافق (نعم)',stwNo:'مرفوض (لا)',stwWait:'لا يوجد رد بعد',ackMsg:'تم العلم. سأتولى الأمر.',
+ makeH:'اتفق بلمسة واحدة',makeLede:'اكتب ما اتفقتما عليه، وأرسل الرابط عبر واتساب، ويجيب الطرف الآخر بنعم أو لا، مع سيلفي إذا طلبت ذلك.',
+ fName:'اسمك',fPhone:'رقم واتساب الخاص بك',fKind:'نوع الاتفاق',fWho:'مع من؟',fWhoPh:'اسمه',
+ fAmt:'المبلغ (R، اختياري)',opt:'(اختياري)',fDetails:'التفاصيل (اختياري)',fDetailsPh:'أي شيء آخر يجب أن تتذكراه',
+ fList:'قائمة التحقق (اختياري، بند في كل سطر)',fListPh:'البوابة مقفلة\nالمضخة تعمل',fListNote:'يجب وضع علامة على كل بند قبل الإجابة بنعم.',
+ fSelfie:'اطلب سيلفي مع الإجابة بنعم',create:'أنشئ الاتفاق',ready:'جاهز للإرسال',sendWa:'أرسل عبر واتساب',
+ copy:'انسخ الرابط',copied:'تم النسخ',copyBlocked:'النسخ ممنوع: استخدم الإرسال',yours:'اتفاقاتك',
+ empty:'لا شيء بعد. ستظهر هنا الاتفاقات التي تنشئها لتسجّل نعم أو لا عند وصول الرد عبر واتساب.',
+ chipYes:'موافق',chipNo:'مرفوض',chipWait:'بانتظار الرد',chipEsc:'محال',
+ resend:'أعد الإرسال',markYes:'سجّل نعم',markNo:'سجّل لا',undo:'تراجع',escalate:'إحالة',del:'حذف',delAgain:'اضغط مرة أخرى للحذف',checksN:'{0} بنود',
+ escH:'إحالة للعناية',eTo:'إلى (الاسم أو المنصب)',eToPh:'المدير العام',ePh:'رقم واتساب',eWhy:'السبب',
+ r1:'لم يصل أي رد',r2:'مرفوض',r3:'تمت الموافقة لكن لم يُنفذ أو لم يُدفع',r4:'خلاف على الشروط',r5:'مشكلة عند التسليم',r6:'أخرى',
+ eNote:'ملاحظتك (اختياري)',eNotePh:'ما تحتاجه منهم',eSend:'أرسل للعناية',cancel:'إلغاء',
+ eHint:'إذا تركت الرقم فارغًا، يتيح لك واتساب اختيار الشخص.',
+ settings:'الإعدادات: رابط التطبيق',setP:'يجب أن يفتح الرابط الذي ترسله هذه الصفحة. إذا استضفتها على موقعك، الصق العنوان هنا.',setL:'عنوان التطبيق',
+ mFrom:'من',mRe:'بخصوص',mWith:'{0} مع {1}: {2}',mStatus:'الحالة',mSent:'أُرسل في {0}',mReason:'السبب',mNote:'ملاحظة',mView:'عرض الاتفاق',
+ kinds:{
+  shift:{n:'تسليم المناوبة',w:'تسليم المناوبة',wl:'ملاحظة التسليم',ph:'المناوبة الليلية، المرشة المحورية 2 والسد',dl:'التاريخ',list:'المضخة تعمل، الضغط طبيعي\nالبوابة مقفلة\nتم فحص منسوب السد\nلا حوادث'},
+  ask:{n:'سؤال خاص',w:'سؤال',wl:'سؤالك أو رسالتك',ph:'هل تستلم المناوبة الليلية؟ المرشة 2 تعمل، البوابة مقفلة، السد عند 60%.',dl:'حتى متى'},
+  loan:{n:'قرض مالي',w:'قرض مالي',wl:'لأي غرض',ph:'إصلاح السيارة',dl:'السداد قبل'},
+  item:{n:'استعارة غرض',w:'غرض مُعار',wl:'أي غرض',ph:'مقطورة وإطار احتياطي',dl:'الإرجاع قبل'},
+  job:{n:'عمل أو مهمة',w:'عمل مطلوب',wl:'العمل',ph:'إصلاح بوابة المزرعة وطلاؤها',dl:'الإنجاز قبل'},
+  sale:{n:'بيع',w:'بيع',wl:'ما الذي يُباع',ph:'10 أكياس علف',dl:'الدفع قبل'},
+  other:{n:'وعد أو غيره',w:'اتفاق',wl:'ما تم الاتفاق عليه',ph:'نلتقي عند التعاونية الساعة 8 يوم السبت',dl:'حتى متى'}}
+},
+ru:{
+ tplH:"Мои шаблоны",tplName:"Сохранить как шаблон (необязательно)",tplNamePh:"напр. Ночная смена, пивот 2",tplSave:"Сохранить шаблон",tplSaved:"Сохранено",tplNeed:"Сначала дайте шаблону название.",tplDel:"Удалить шаблон",
+ app:'yesno',tag:'Договорённости одним касанием',yes:'Да',no:'Нет',
+ askAgree:'Вы согласны?',askTake:'Принимаете смену?',askAns:'Ваш ответ?',
+ titleShift:'{0} передаёт вам смену',titleAsk:'{0} спрашивает вас',titleAgree:'{0} просит вашего согласия',
+ ledeSelfie:'Прочитайте и нажмите Да или Нет. Для ответа Да нужно быстрое селфи, оно уйдёт только {0} в WhatsApp.',
+ ledePlain:'Прочитайте и нажмите Да или Нет. Ваш ответ вернётся к {0} в WhatsApp.',
+ selfieTitle:'Сделайте селфи для подтверждения',openCam:'Открыть камеру',back:'Назад',
+ selfieNote:'Ваше фото прикрепляется к этой договорённости и отправляется только {0}. Больше никуда ничего не загружается.',
+ cardAlt:'Ваша подписанная карточка договорённости с селфи',
+ share:'Отправить в WhatsApp',saveImg:'Сохранить картинку',textYes:'Отправить Да текстом',retake:'Переснять селфи',
+ shareNote:'Если картинка не попала сразу в WhatsApp, сохраните её (или нажмите и удерживайте) и прикрепите к сообщению с ответом Да.',
+ makeOwn:'Создать свою договорённость',
+ noteTick:'Сначала отметьте каждый пункт. Если что-то не так, нажмите Нет — неотмеченные пункты уйдут вместе с ответом.',
+ noteNoAgain:'Нажмите Нет ещё раз, если WhatsApp не открылся.',noteYesAgain:'Нажмите Да ещё раз, если WhatsApp не открылся.',
+ noteSaidYes:'Вы ответили Да. Можно отправить ещё раз ниже.',noteSaidNo:'Вы ответили Нет.',
+ noteDefault:'При нажатии откроется WhatsApp с готовым ответом. Нажмите «Отправить», чтобы подтвердить.',
+ saveBlocked:'Сохранение заблокировано. Нажмите и удерживайте картинку, чтобы сохранить её.',
+ shareSent:'Отправлено? Теперь у {0} есть ваше Да с фото.',
+ shareFail:'Этот браузер не может передать картинку в WhatsApp напрямую. Сохраните её, нажмите «Отправить Да текстом» и прикрепите картинку в WhatsApp.',
+ between:'Между',and:'{0} и {1}',amount:'Сумма',checklist:'Список проверки',ref:'Номер',check:'код',selfieAsked:'нужно селфи',
+ stYes:'СОГЛАСОВАНО',stNo:'ОТКЛОНЕНО',stWait:'Ожидание',
+ mYesShift:'ДА. Я, {0}, принимаю смену у {1}: {2}.',mYesAsk:'ДА. Я, {0}, отвечаю {1} «Да»: {2}.',mYes:'ДА. Я, {0}, согласен(на) с {1}: {2}.',
+ mNoShift:'НЕТ. Я, {0}, не принимаю смену у {1}: {2}.',mNoAsk:'НЕТ. Я, {0}, отвечаю {1} «Нет»: {2}.',mNo:'НЕТ. Я, {0}, не согласен(на) с {1}: {2}.',
+ mDetails:' Подробности: {0}',mAllChecks:' Все пункты ({0}) подтверждены.',mSelfie:' Моё селфи прикреплено.',mNotConf:' Не подтверждено: {0}.',
+ sumBy:'до {0}',
+ sHi:'Привет, {0}! ',sAsk:'Ответь, пожалуйста, Да или Нет: {0}.',sAgree:'Зафиксируем это письменно? {0}.',sOpen:' Открой ссылку и нажми Да или Нет',sSelfie:' (для ответа Да нужно быстрое селфи)',
+ cAllChecks:'Все пункты ({0}) подтверждены: {1}',cBy:'Согласовано: {0}',
+ attnH:'Прошу обратить внимание',attnCaps:'ПРОШУ ОБРАТИТЬ ВНИМАНИЕ',tLede:'{0} передал(а) вам договорённость с {1}.',
+ ack:'Подтвердить получение',reply:'Ответить сообщением',attnNote:'Обе кнопки открывают WhatsApp с {0} и уже вписанным номером.',
+ rReason:'Причина',rStatus:'Статус',rEsc:'Передано',rSentTo:'Отправлено {0}',
+ stwYes:'Согласовано (Да)',stwNo:'Отклонено (Нет)',stwWait:'Пока без ответа',ackMsg:'Принято к сведению. Займусь этим.',
+ makeH:'Договоритесь одним касанием',makeLede:'Напишите, о чём договорились, отправьте ссылку в WhatsApp — вам ответят Да или Нет, с селфи, если попросите.',
+ fName:'Ваше имя',fPhone:'Ваш номер WhatsApp',fKind:'Тип договорённости',fWho:'С кем?',fWhoPh:'Имя',
+ fAmt:'Сумма (R, необязательно)',opt:'(необязательно)',fDetails:'Подробности (необязательно)',fDetailsPh:'Всё, что вам обоим нужно помнить',
+ fList:'Список проверки (необязательно, один пункт в строке)',fListPh:'Ворота заперты\nНасос работает',fListNote:'Нужно отметить каждый пункт, прежде чем ответить Да.',
+ fSelfie:'Попросить селфи с ответом Да',create:'Создать договорённость',ready:'Готово к отправке',sendWa:'Отправить в WhatsApp',
+ copy:'Копировать ссылку',copied:'Скопировано',copyBlocked:'Копирование заблокировано: используйте Отправить',yours:'Ваши договорённости',
+ empty:'Пока пусто. Созданные договорённости появятся здесь, чтобы отметить Да или Нет, когда ответ придёт в WhatsApp.',
+ chipYes:'Согласовано',chipNo:'Отклонено',chipWait:'Ожидание',chipEsc:'Передано',
+ resend:'Отправить снова',markYes:'Отметить да',markNo:'Отметить нет',undo:'Отменить',escalate:'Передать выше',del:'Удалить',delAgain:'Нажмите ещё раз для удаления',checksN:'пунктов: {0}',
+ escH:'Передать на рассмотрение',eTo:'Кому (имя или должность)',eToPh:'Генеральный директор',ePh:'Номер WhatsApp',eWhy:'Причина',
+ r1:'Ответ не получен',r2:'Отклонено',r3:'Согласовано, но не сделано или не оплачено',r4:'Спор об условиях',r5:'Проблема при передаче',r6:'Другое',
+ eNote:'Ваша заметка (необязательно)',eNotePh:'Что вам от них нужно',eSend:'Отправить на рассмотрение',cancel:'Отмена',
+ eHint:'Если оставить номер пустым, WhatsApp предложит выбрать контакт.',
+ settings:'Настройки: ссылка приложения',setP:'Отправленная ссылка должна открывать эту страницу. Если вы размещаете её на своём сайте, вставьте сюда этот адрес.',setL:'Адрес приложения',
+ mFrom:'От',mRe:'Тема',mWith:'{0} с {1}: {2}',mStatus:'Статус',mSent:'отправлено {0}',mReason:'Причина',mNote:'Заметка',mView:'Открыть договорённость',
+ kinds:{
+  shift:{n:'Передача смены',w:'Передача смены',wl:'Заметка о передаче',ph:'Ночная смена, пивот 2 и плотина',dl:'Дата',list:'Насос работает, давление в норме\nВорота заперты\nУровень воды проверен\nПроисшествий нет'},
+  ask:{n:'Свой вопрос',w:'Вопрос',wl:'Ваш вопрос или сообщение',ph:'Возьмёшь ночную смену? Пивот 2 работает, ворота заперты, плотина на 60%.',dl:'К какому сроку'},
+  loan:{n:'Денежный заём',w:'Заём денег',wl:'На что',ph:'Ремонт машины',dl:'Вернуть до'},
+  item:{n:'Одолжить вещь',w:'Одолженная вещь',wl:'Какая вещь',ph:'Прицеп и запасное колесо',dl:'Вернуть до'},
+  job:{n:'Работа или задание',w:'Работа к выполнению',wl:'Работа',ph:'Починить и покрасить ворота фермы',dl:'Сделать до'},
+  sale:{n:'Продажа',w:'Продажа',wl:'Что продаётся',ph:'10 мешков корма',dl:'Оплатить до'},
+  other:{n:'Обещание или другое',w:'Договорённость',wl:'О чём договорились',ph:'Встреча у кооператива в субботу в 8',dl:'К какому сроку'}}
+}
+};
+const ARTIFACT_URL = (location.hostname.endsWith('bje66.com') ? 'https://bje66.com/' : 'https://claude.ai/artifact/EicGpEJ8WXMTsodbaWtQzB');
 const $ = id => document.getElementById(id);
 const A = '0123456789abcdefghjkmnpqrstvwxyz';
 const store = {get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
-const KINDS = {
-  shift:{n:'Shift handover',w:'Shift handover',wl:'Handover note',ph:'Night shift, pivot 2 and the dam',dl:'Date',amt:false,list:'Pump running, pressure normal\nGate locked\nDam level checked\nNo incidents to report'},
-  ask:{n:'Own question',w:'Question',wl:'Your question or message',ph:'Do you take over the night shift? Pivot 2 running, gate locked, dam at 60%.',dl:'By when',amt:false},
-  loan:{n:'Money loan',w:'Loan of money',wl:'What it\'s for',ph:'Car repairs',dl:'Repay by',amt:true},
-  item:{n:'Borrow an item',w:'Borrowed item',wl:'Which item',ph:'Trailer and spare wheel',dl:'Return by',amt:false},
-  job:{n:'Job or work',w:'Job to be done',wl:'The job',ph:'Fix the farm gate and paint it',dl:'Done by',amt:true},
-  sale:{n:'Sale',w:'Sale',wl:'What is sold',ph:'10 bags of feed',dl:'Pay by',amt:true},
-  other:{n:'Promise or other',w:'Agreement',wl:'What\'s agreed',ph:'Meet at the co-op at 8 on Saturday',dl:'By when',amt:false}
-};
-let kind='ask';
+/* ---------- Language ---------- */
+const LOC = {en:'en-ZA',af:'af-ZA',es:'es',fr:'fr',pt:'pt',de:'de',zh:'zh-CN',hi:'hi-IN',ar:'ar',ru:'ru'};
+const guess = () => {const n=(navigator.language||'en').slice(0,2);return I18N[n]?n:'en'};
+let LANG = store.get('iou.lang',null)||guess();
+let langPicked = false;
+const t = (k,...a) => {let s=(I18N[LANG]&&I18N[LANG][k]);if(s==null)s=I18N.en[k];if(s==null)return k;return String(s).replace(/\{(\d)\}/g,(m,i)=>a[i]!=null?a[i]:'')};
+const AMT = {loan:1,job:1,sale:1};
+const KN = ['shift','ask','loan','item','job','sale','other'];
+const KL = k => (I18N[LANG].kinds[k]||I18N[LANG].kinds.other);
+function applyStatic(){
+  document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';$('lang').value=LANG;
+  for(const el of document.querySelectorAll('[data-t]'))el.textContent=t(el.dataset.t);
+  for(const el of document.querySelectorAll('[data-tp]'))el.placeholder=t(el.dataset.tp);
+  $('cardImg').alt=t('cardAlt');
+}
+$('lang').addEventListener('change',e=>{LANG=e.target.value;langPicked=true;store.set('iou.lang',LANG);applyStatic();route(true)});
 
+/* ---------- Encoding and helpers ---------- */
 function enc(obj){const b=new TextEncoder().encode(JSON.stringify(obj));let out='',v=0,n=0;for(const x of b){v=(v<<8)|x;n+=8;while(n>=5){out+=A[(v>>>(n-5))&31];n-=5}v&=(1<<n)-1}if(n>0)out+=A[(v<<(5-n))&31];return out}
 function dec(s){const bytes=[];let v=0,n=0;for(const ch of s.toLowerCase()){const i=A.indexOf(ch);if(i<0)throw 0;v=(v<<5)|i;n+=5;if(n>=8){bytes.push((v>>>(n-8))&255);n-=8}v&=(1<<n)-1}return JSON.parse(new TextDecoder().decode(new Uint8Array(bytes)))}
 function fp(o){const s=[o.i,o.k,o.l,o.p,o.b,o.w,o.a||'',o.d||'',o.t||''].join('|')+(o.c?'|'+o.c.join('~'):'');let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}let r='';for(let i=0;i<6;i++){r+=A[h&31];h>>>=5}return r.toUpperCase()}
 const money = a => 'R' + Number(a).toLocaleString('en-ZA',{minimumFractionDigits:Number(a)%1?2:0,maximumFractionDigits:2});
-const date = d => {const t=new Date(d+'T12:00:00');return isNaN(t)?d:t.toLocaleDateString('en-ZA',{day:'numeric',month:'long',year:'numeric'})};
+const fmt = (d,opt) => {try{return d.toLocaleString(LOC[LANG],opt)}catch(e){return d.toLocaleString('en-ZA',opt)}};
+const date = d => {const x=new Date(d+'T12:00:00');return isNaN(x)?d:fmt(x,{day:'numeric',month:'long',year:'numeric'})};
 const phone = p => {let d=String(p).replace(/\D/g,'');if(d.startsWith('0')&&d.length===10)d='27'+d.slice(1);return d};
 const wa = (num,text) => 'https://wa.me/'+(num||'')+'?text='+encodeURIComponent(text);
 const base = () => {const s=store.get('iou.base','');if(s)return s;if(ARTIFACT_URL)return ARTIFACT_URL;return location.href.split('#')[0]};
 const linkFor = o => base()+'#'+enc(o);
-const K = o => KINDS[o.k]||KINDS.other;
-const ref = o => 'Ref '+o.i.toUpperCase()+' · check '+fp(o);
-const rowsOf = o => {const r=[['Between',o.l+' and '+o.b]];if(o.a)r.push(['Amount',money(o.a)]);if(o.d)r.push([K(o).dl,date(o.d)]);return r};
-const summary = o => o.k==='ask'?'"'+o.w+'"'+(o.d?' (by '+date(o.d)+')':''):o.w+(o.a?' ('+money(o.a)+')':'')+(o.d?', '+K(o).dl.toLowerCase()+' '+date(o.d):'');
+const ref = o => t('ref')+' '+o.i.toUpperCase()+' · '+t('check')+' '+fp(o);
+const rowsOf = o => {const r=[[t('between'),t('and',o.l,o.b)]];if(o.a)r.push([t('amount'),money(o.a)]);if(o.d)r.push([KL(o.k).dl,date(o.d)]);return r};
+const summary = o => o.k==='ask'?'"'+o.w+'"'+(o.d?' ('+t('sumBy',date(o.d))+')':''):o.w+(o.a?' ('+money(o.a)+')':'')+(o.d?', '+KL(o.k).dl.toLowerCase()+' '+date(o.d):'');
 
 function slip(o, state){
   const el=document.createElement('div');el.className='slip';
   el.innerHTML='<p class="k"></p><div class="what"></div><div class="terms"></div><div class="ref"></div>';
-  el.querySelector('.k').textContent=K(o).w;
+  el.querySelector('.k').textContent=KL(o.k).w;
   el.querySelector('.what').textContent=o.w;if(o.w.length>70)el.querySelector('.what').style.fontSize='clamp(20px,5vw,26px)';
-  const t=el.querySelector('.terms');
-  for(const [k,v] of rowsOf(o)){const r=document.createElement('div');r.className='row';const s=document.createElement('span');s.textContent=k;const b=document.createElement('b');b.textContent=v;r.append(s,b);t.append(r)}
-  if(o.t){const p=document.createElement('div');p.textContent=o.t;p.style.fontSize='15px';t.append(p)}
-  if(o.c&&o.c.length){const h=document.createElement('div');h.textContent='Checklist';h.style.cssText='font-size:13px;color:var(--mute)';const u=document.createElement('ul');u.className='slist';for(const x of o.c){const li=document.createElement('li');li.textContent=x;u.append(li)}t.append(h,u)}
-  el.querySelector('.ref').textContent=ref(o)+(o.s?' · selfie asked':'');
-  if(state){const st=document.createElement('div');st.className='stamp '+state+(state!=='wait'?' pop':'');st.textContent=state==='yes'?'AGREED':state==='no'?'DECLINED':'Waiting';el.append(st)}
+  const tb=el.querySelector('.terms');
+  for(const [k,v] of rowsOf(o)){const r=document.createElement('div');r.className='row';const s=document.createElement('span');s.textContent=k;const b=document.createElement('b');b.textContent=v;r.append(s,b);tb.append(r)}
+  if(o.t){const p=document.createElement('div');p.textContent=o.t;p.style.fontSize='15px';tb.append(p)}
+  if(o.c&&o.c.length){const h=document.createElement('div');h.textContent=t('checklist');h.style.cssText='font-size:13px;color:var(--mute)';const u=document.createElement('ul');u.className='slist';for(const x of o.c){const li=document.createElement('li');li.textContent=x;u.append(li)}tb.append(h,u)}
+  el.querySelector('.ref').textContent=ref(o)+(o.s?' · '+t('selfieAsked'):'');
+  if(state){const st=document.createElement('div');st.className='stamp '+state+(state!=='wait'?' pop':'');st.textContent=state==='yes'?t('stYes'):state==='no'?t('stNo'):t('stWait');el.append(st)}
   return el;
 }
 
 /* ---------- Answer side ---------- */
 let cur=null, cardBlob=null, cardUrl=null;
-const yesText = (o,photo) => (o.k==='shift'?'YES. I, '+o.b+', take over from '+o.l+': '+summary(o)+'.':o.k==='ask'?'YES. I, '+o.b+', answer Yes to '+o.l+': '+summary(o)+'.':'YES. I, '+o.b+', agree with '+o.l+': '+summary(o)+'.')+(o.t?' Details: '+o.t:'')+(o.c&&o.c.length?' All '+o.c.length+' checks confirmed.':'')+(photo?' My selfie is attached.':'')+'\n'+ref(o);
 const unticked = () => cur&&cur.c?cur.c.filter((x,i)=>!document.getElementById('ck'+i)?.checked):[];
-const noText = o => (o.k==='shift'?'NO. I, '+o.b+', do not take over from '+o.l+': '+summary(o)+'.':o.k==='ask'?'NO. I, '+o.b+', answer No to '+o.l+': '+summary(o)+'.':'NO. I, '+o.b+', do not agree to: '+summary(o)+'.')+(unticked().length?' Not confirmed: '+unticked().join('; ')+'.':'')+'\n'+ref(o);
+const yesText = (o,photo) => t(o.k==='shift'?'mYesShift':o.k==='ask'?'mYesAsk':'mYes',o.b,o.l,summary(o))+(o.t?t('mDetails',o.t):'')+(o.c&&o.c.length?t('mAllChecks',o.c.length):'')+(photo?t('mSelfie'):'')+'\n'+ref(o);
+const noText = o => t(o.k==='shift'?'mNoShift':o.k==='ask'?'mNoAsk':'mNo',o.b,o.l,summary(o))+(unticked().length?t('mNotConf',unticked().join('; ')):'')+'\n'+ref(o);
 const steps = n => {for(const i of [1,2,3])$('step'+i).hidden=i!==n};
 
-function showAns(o){
-  cur=o;$('vAns').hidden=false;$('vMake').hidden=true;
-  $('aTitle').textContent=o.k==='shift'?o.l+' hands over to you':o.k==='ask'?o.l+' asks you':o.l+' asks you to agree';$('askQ').textContent=o.k==='shift'?'Do you take over?':o.k==='ask'?'Your answer?':'Do you agree?';
-  $('aLede').textContent=o.s?'Read it, then tap Yes or No. A Yes needs a quick selfie, sent only to '+o.l+' on WhatsApp.':'Read it, then tap Yes or No. Your answer goes back to '+o.l+' on WhatsApp.';
-  $('sTo').textContent=o.l;
+function showAns(o,keep){
+  const prevTicks=keep&&cur&&cur.i===o.i?(cur.c||[]).map((x,i)=>!!document.getElementById('ck'+i)?.checked):[];
+  cur=o;$('vAns').hidden=false;$('vMake').hidden=true;$('vAttn').hidden=true;
+  $('aTitle').textContent=t(o.k==='shift'?'titleShift':o.k==='ask'?'titleAsk':'titleAgree',o.l);
+  $('askQ').textContent=t(o.k==='shift'?'askTake':o.k==='ask'?'askAns':'askAgree');
+  $('aLede').textContent=t(o.s?'ledeSelfie':'ledePlain',o.l);
+  $('sNote').textContent=t('selfieNote',o.l);
   const ul=$('aChecks');ul.replaceChildren();ul.hidden=!(o.c&&o.c.length);
-  (o.c||[]).forEach((x,i)=>{const li=document.createElement('li'),lb=document.createElement('label'),cb=document.createElement('input'),sp=document.createElement('span');cb.type='checkbox';cb.id='ck'+i;sp.textContent=x;cb.onchange=()=>{$('aNo').href=wa(o.p,noText(o));$('aNote').classList.remove('warn')};lb.append(cb,sp);li.append(lb);ul.append(li)});
+  (o.c||[]).forEach((x,i)=>{const li=document.createElement('li'),lb=document.createElement('label'),cb=document.createElement('input'),sp=document.createElement('span');cb.type='checkbox';cb.id='ck'+i;cb.checked=!!prevTicks[i];sp.textContent=x;cb.onchange=()=>{$('aNo').href=wa(o.p,noText(o));$('aNote').classList.remove('warn')};lb.append(cb,sp);li.append(lb);ul.append(li)});
   const done=store.get('iou.ans.'+o.i,null);
   $('aSlip').replaceChildren(slip(o,done));
   $('aNo').href=wa(o.p,noText(o));
-  const allTicked=()=>!unticked().length;
-  const block=e=>{if(allTicked())return false;e.preventDefault();$('aNote').textContent='Tick every item first. If something is wrong, tap No and the unticked items go with your answer.';$('aNote').classList.add('warn');return true};
-  $('aNo').onclick=()=>{store.set('iou.ans.'+o.i,'no');$('aSlip').replaceChildren(slip(o,'no'));$('aNote').textContent='Tap No again if WhatsApp did not open.'};
+  const block=e=>{if(!unticked().length)return false;e.preventDefault();$('aNote').textContent=t('noteTick');$('aNote').classList.add('warn');return true};
+  $('aNo').onclick=()=>{store.set('iou.ans.'+o.i,'no');$('aSlip').replaceChildren(slip(o,'no'));$('aNote').textContent=t('noteNoAgain')};
   if(o.s){$('aYes').removeAttribute('href');$('aYes').removeAttribute('target');$('aYes').setAttribute('role','button');$('aYes').tabIndex=0;$('aYes').onclick=e=>{e.preventDefault();if(block(e))return;steps(2)}}
-  else{$('aYes').href=wa(o.p,yesText(o,false));$('aYes').onclick=e=>{if(block(e))return;store.set('iou.ans.'+o.i,'yes');$('aSlip').replaceChildren(slip(o,'yes'));$('aNote').textContent='Tap Yes again if WhatsApp did not open.'}}
-  $('aNote').textContent=done?(done==='yes'?'You said Yes. You can send it again below.':'You said No.'):'Tapping opens WhatsApp with your answer ready. Press send to confirm it.';
+  else{$('aYes').href=wa(o.p,yesText(o,false));$('aYes').onclick=e=>{if(block(e))return;store.set('iou.ans.'+o.i,'yes');$('aSlip').replaceChildren(slip(o,'yes'));$('aNote').textContent=t('noteYesAgain')}}
+  $('aNote').classList.remove('warn');
+  $('aNote').textContent=done?(done==='yes'?t('noteSaidYes'):t('noteSaidNo')):t('noteDefault');
   $('textYes').href=wa(o.p,yesText(o,true));
-  steps(1);
+  if(!keep)steps(1);
 }
 $('back').onclick=()=>steps(1);
 $('retake').onclick=()=>{$('cam').value='';$('cam').click()};
 
-function wrap(ctx,text,x,y,maxW,lh,maxLines){const words=String(text).split(/\s+/);let line='',n=0;for(const w of words){const t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line,x,y);y+=lh;line=w;if(++n>=maxLines-1){break}}else line=t}if(line){ctx.fillText(line,x,y);y+=lh}return y}
+function wrap(ctx,text,x,y,maxW,lh,maxLines){const words=String(text).split(/\s+/);let line='',n=0;for(const w of words){const s=line?line+' '+w:w;if(ctx.measureText(s).width>maxW&&line){ctx.fillText(line,x,y);y+=lh;line=w;if(++n>=maxLines-1){break}}else line=s}if(line){ctx.fillText(line,x,y);y+=lh}return y}
 
 $('cam').addEventListener('change',async e=>{
   const f=e.target.files&&e.target.files[0];if(!f)return;
@@ -281,111 +865,143 @@ $('cam').addEventListener('change',async e=>{
   const W=1080,H=1500,P=64,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
   c.fillStyle='#ffffff';c.fillRect(0,0,W,H);
   const ph=820,iw=img.width,ih=img.height,s=Math.max(W/iw,ph/ih);c.drawImage(img,(W-iw*s)/2,(ph-ih*s)/2,iw*s,ih*s);
-  c.save();c.translate(W-250,ph-120);c.rotate(-0.21);c.strokeStyle='#0b5d63';c.lineWidth=8;c.fillStyle='rgba(255,255,255,.88)';c.beginPath();c.roundRect(-170,-55,340,110,12);c.fill();c.stroke();c.fillStyle='#0b5d63';c.font='700 62px "Libre Caslon Text",Georgia,serif';c.textAlign='center';c.textBaseline='middle';c.fillText('AGREED',0,4);c.restore();
+  const stampTxt=t('stYes');
+  c.save();c.translate(W-250,ph-120);c.rotate(-0.21);c.font='700 62px "Libre Caslon Text",Georgia,serif';const sw=Math.max(340,c.measureText(stampTxt).width+70);
+  c.strokeStyle='#008069';c.lineWidth=8;c.fillStyle='rgba(255,255,255,.88)';c.beginPath();c.roundRect(-sw/2,-55,sw,110,12);c.fill();c.stroke();c.fillStyle='#008069';c.textAlign='center';c.textBaseline='middle';c.fillText(stampTxt,0,4);c.restore();
   c.textAlign='left';c.textBaseline='alphabetic';
-  let y=ph+70;c.fillStyle='#5b6466';c.font='500 30px Inter,sans-serif';c.fillText(K(o).w,P,y);y+=62;
+  let y=ph+70;c.fillStyle='#5b6466';c.font='500 30px Inter,sans-serif';c.fillText(KL(o.k).w,P,y);y+=62;
   c.fillStyle='#14161a';{const L=o.w.length>70;c.font='700 '+(L?38:50)+'px "Libre Caslon Text",Georgia,serif';y=wrap(c,o.w,P,y,W-2*P,L?48:62,L?4:2)}y+=8;
   c.font='400 32px Inter,sans-serif';
   for(const [k,v] of rowsOf(o)){c.fillStyle='#5b6466';c.fillText(k,P,y);c.fillStyle='#14161a';c.textAlign='right';c.fillText(v,W-P,y);c.textAlign='left';y+=48}
   if(o.t){c.fillStyle='#14161a';y=wrap(c,o.t,P,y,W-2*P,44,2)}
-  if(o.c&&o.c.length){c.fillStyle='#0b5d63';c.font='600 30px Inter,sans-serif';y=wrap(c,'All '+o.c.length+' checks confirmed: '+o.c.join(' · '),P,y+6,W-2*P,42,3)}
+  if(o.c&&o.c.length){c.fillStyle='#008069';c.font='600 30px Inter,sans-serif';y=wrap(c,t('cAllChecks',o.c.length,o.c.join(' · ')),P,y+6,W-2*P,42,3)}
+  {const r=58,cx=W-P-r,cy=H-100;c.save();c.beginPath();c.arc(cx,cy,r,Math.PI/2,Math.PI*1.5);c.fillStyle='#00A884';c.fill();c.beginPath();c.arc(cx,cy,r,-Math.PI/2,Math.PI/2);c.fillStyle='#E5383B';c.fill();
+   const k=r/48;c.strokeStyle='#fff';c.lineWidth=9*k;c.lineCap='round';c.lineJoin='round';const X=v=>cx+(v-50)*k,Y=v=>cy+(v-50)*k;
+   c.beginPath();c.moveTo(X(20),Y(51));c.lineTo(X(31),Y(62));c.lineTo(X(44),Y(38));c.stroke();c.beginPath();c.moveTo(X(60),Y(38));c.lineTo(X(78),Y(62));c.moveTo(X(78),Y(38));c.lineTo(X(60),Y(62));c.stroke();
+   c.fillStyle='#5b6466';c.font='600 22px Poppins,Inter,sans-serif';c.textAlign='center';c.fillText('yesno',cx,cy+r+28);c.restore()}
   const now=new Date();
-  c.fillStyle='#14161a';c.font='600 32px Inter,sans-serif';c.fillText('Agreed by '+o.b,P,H-110);
+  c.fillStyle='#14161a';c.font='600 32px Inter,sans-serif';c.fillText(t('cBy',o.b),P,H-110);
   c.fillStyle='#5b6466';c.font='400 28px Inter,sans-serif';
-  c.fillText(now.toLocaleString('en-ZA',{dateStyle:'long',timeStyle:'short'})+'  ·  '+ref(o),P,H-64);
+  c.fillText(fmt(now,{dateStyle:'long',timeStyle:'short'})+'  ·  '+ref(o),P,H-64);
   cardBlob=await new Promise(r=>cv.toBlob(r,'image/png'));
   if(cardUrl)URL.revokeObjectURL(cardUrl);cardUrl=URL.createObjectURL(cardBlob);
   $('cardImg').src=cardUrl;
   store.set('iou.ans.'+o.i,'yes');$('aSlip').replaceChildren(slip(o,'yes'));
+  $('shareNote').textContent=t('shareNote');
   steps(3);
 });
 $('saveImg').addEventListener('click',async()=>{
   const name='agreement-'+cur.i+'.png';
   const dl=window.claude&&typeof window.claude.use==='function'?await window.claude.use('downloads').catch(()=>null):null;
-  if(dl){try{await dl.save({filename:name,data:cardBlob});return}catch(e){$('shareNote').textContent='Saving was blocked. Press and hold the picture to save it instead.';return}}
+  if(dl){try{await dl.save({filename:name,data:cardBlob});return}catch(e){$('shareNote').textContent=t('saveBlocked');return}}
   const a=document.createElement('a');a.href=cardUrl;a.download=name;document.body.append(a);a.click();a.remove();
 });
 $('share').addEventListener('click',async()=>{
   const o=cur,file=new File([cardBlob],'agreement-'+o.i+'.png',{type:'image/png'});
   try{
-    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:yesText(o,true)});$('shareNote').textContent='Sent? '+o.l+' now has your Yes with the photo.';return}
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:yesText(o,true)});$('shareNote').textContent=t('shareSent',o.l);return}
   }catch(err){if(err&&err.name==='AbortError')return}
-  $('shareNote').textContent='This browser can\'t pass the picture to WhatsApp directly. Save it, then tap "Send the Yes as text" and attach the picture in WhatsApp.';
+  $('shareNote').textContent=t('shareFail');
 });
 
 /* ---------- Creator side ---------- */
+let kind='ask';
 let ledger=store.get('iou.ledger',[]);
 const save=()=>store.set('iou.ledger',ledger);
-const sendText=o=>'Hi '+o.b+', '+(o.k==='ask'?'please answer Yes or No: '+summary(o):'can we put this in writing? '+summary(o)+'.')+' Open the link and tap Yes or No'+(o.s?' (a Yes asks for a quick selfie)':'')+':\n'+linkFor(o);
+const sendText=o=>{const L=LANG;LANG=o.g&&I18N[o.g]?o.g:LANG;const s=t('sHi',o.b)+(o.k==='ask'?t('sAsk',summary(o)):t('sAgree',summary(o)))+t('sOpen')+(o.s?t('sSelfie'):'')+':\n'+linkFor(o);LANG=L;return s};
+const allLists = k => Object.values(I18N).map(d=>d.kinds[k]&&d.kinds[k].list).filter(Boolean);
 
 function renderKinds(){
   const box=$('kinds');box.replaceChildren();
-  for(const [k,v] of Object.entries(KINDS)){const b=document.createElement('button');b.type='button';b.className='kind';b.textContent=v.n;b.setAttribute('aria-pressed',k===kind);b.onclick=()=>{const prev=KINDS[kind].list;kind=k;if(v.list&&(!$('list').value.trim()||$('list').value===prev))$('list').value=v.list;else if(!v.list&&$('list').value===prev)$('list').value='';renderKinds()};box.append(b)}
-  const v=KINDS[kind];$('wLabel').textContent=v.wl;$('what').placeholder=v.ph;$('dLabel').textContent=v.dl+' (optional)';$('amtL').hidden=!v.amt;
+  for(const k of KN){const v=KL(k);const b=document.createElement('button');b.type='button';b.className='kind';b.textContent=v.n;b.setAttribute('aria-pressed',k===kind);
+    b.onclick=()=>{const cur=$('list').value.trim(),prev=allLists(kind);kind=k;const nv=KL(k);if(nv.list&&(!cur||prev.includes(cur)))$('list').value=nv.list;else if(!nv.list&&prev.includes(cur))$('list').value='';renderKinds()};box.append(b)}
+  const v=KL(kind);$('wLabel').textContent=v.wl;$('what').placeholder=v.ph;$('dLabel').textContent=v.dl+' '+t('opt');$('amtL').hidden=!AMT[kind];
+  const lv=$('list').value.trim();if(lv&&allLists(kind).includes(lv)&&v.list)$('list').value=v.list;
 }
 function renderLedger(){
   const L=$('ledger');L.replaceChildren();
-  if(!ledger.length){const p=document.createElement('p');p.className='empty';p.textContent='Nothing yet. Agreements you create appear here, so you can mark the Yes or No when it arrives on WhatsApp.';L.append(p);return}
+  if(!ledger.length){const p=document.createElement('p');p.className='empty';p.textContent=t('empty');L.append(p);return}
   for(const e of ledger.slice().reverse()){
     const o=e.o,it=document.createElement('div');it.className='item';
     it.innerHTML='<div class="top"><span class="who"></span><span class="chip"></span></div><div class="w"></div><div style="font-size:14px;color:var(--mute)" class="k"></div><div class="mini"></div>';
-    it.querySelector('.who').textContent=o.b+' · '+K(o).n;
+    it.querySelector('.who').textContent=o.b+' · '+KL(o.k).n;
     it.querySelector('.w').textContent=o.w+(o.a?' · '+money(o.a):'');
-    it.querySelector('.k').textContent=(o.d?K(o).dl+' '+date(o.d)+' · ':'')+(o.c?o.c.length+' checks · ':'')+'check '+fp(o);
-    const c=it.querySelector('.chip');c.className='chip '+e.s;c.textContent=e.s==='yes'?'Agreed':e.s==='no'?'Declined':'Waiting';
+    it.querySelector('.k').textContent=(o.d?KL(o.k).dl+' '+date(o.d)+' · ':'')+(o.c?t('checksN',o.c.length)+' · ':'')+t('check')+' '+fp(o);
+    const c=it.querySelector('.chip');c.className='chip '+e.s;c.textContent=e.s==='yes'?t('chipYes'):e.s==='no'?t('chipNo'):t('chipWait');
     const m=it.querySelector('.mini');
-    const b=(t,f)=>{const x=document.createElement('button');x.type='button';x.textContent=t;x.onclick=f;m.append(x)};
-    if(e.x&&e.x.length){const ch=document.createElement('span');ch.className='chip esc';ch.textContent='Escalated';ch.style.marginLeft='6px';c.after(ch)}
-    const a=document.createElement('a');a.textContent='Resend';a.target='_blank';a.rel='noopener';a.href=wa('',sendText(o));m.append(a);
-    if(e.s!=='yes')b('Mark yes',()=>{e.s='yes';save();renderLedger()});
-    if(e.s!=='no')b('Mark no',()=>{e.s='no';save();renderLedger()});
-    if(e.s!=='wait')b('Undo',()=>{e.s='wait';save();renderLedger()});
-    b('Escalate',()=>openEsc(e));
-    b(e.del?'Tap again to delete':'Delete',()=>{if(e.del){ledger=ledger.filter(z=>z!==e);save()}else{e.del=1;setTimeout(()=>{e.del=0;renderLedger()},3000)}renderLedger()});
+    const b=(label,f)=>{const x=document.createElement('button');x.type='button';x.textContent=label;x.onclick=f;m.append(x)};
+    if(e.x&&e.x.length){const ch=document.createElement('span');ch.className='chip esc';ch.textContent=t('chipEsc');ch.style.marginLeft='6px';c.after(ch)}
+    const a=document.createElement('a');a.textContent=t('resend');a.target='_blank';a.rel='noopener';a.href=wa('',sendText(o));m.append(a);
+    if(e.s!=='yes')b(t('markYes'),()=>{e.s='yes';save();renderLedger()});
+    if(e.s!=='no')b(t('markNo'),()=>{e.s='no';save();renderLedger()});
+    if(e.s!=='wait')b(t('undo'),()=>{e.s='wait';save();renderLedger()});
+    b(t('escalate'),()=>openEsc(e));
+    b(e.del?t('delAgain'):t('del'),()=>{if(e.del){ledger=ledger.filter(z=>z!==e);save()}else{e.del=1;setTimeout(()=>{e.del=0;renderLedger()},3000)}renderLedger()});
     L.append(it);
   }
 }
+/* ---------- Templates ---------- */
+let tpls=store.get('iou.tpl',[]);
+function renderTpls(){
+  const box=$('tpls');box.replaceChildren();$('tplBox').hidden=!tpls.length;
+  tpls.forEach((tp,i)=>{const w=document.createElement('span');w.className='tpl';
+    const b=document.createElement('button');b.type='button';b.className='kind';b.textContent=tp.n;
+    b.onclick=()=>{kind=KN.includes(tp.k)?tp.k:'ask';$('what').value=tp.w||'';$('amt').value=tp.a||'';$('terms').value=tp.t||'';$('list').value=(tp.c||[]).join('\n');$('selfie').checked=!!tp.s;if(tp.b)$('bName').value=tp.b;$('tplName').value=tp.n;renderKinds();$('bName').focus()};
+    const x=document.createElement('button');x.type='button';x.className='x';x.textContent='×';x.setAttribute('aria-label',t('tplDel')+': '+tp.n);
+    x.onclick=()=>{tpls.splice(i,1);store.set('iou.tpl',tpls);renderTpls()};
+    w.append(b,x);box.append(w)});
+}
+$('tplSave').addEventListener('click',()=>{
+  const n=$('tplName').value.trim();if(!n){$('tplName').placeholder=t('tplNeed');$('tplName').focus();return}
+  const tp={n,k:kind,w:$('what').value.trim(),a:$('amt').value.trim(),t:$('terms').value.trim(),c:$('list').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,12),s:$('selfie').checked?1:0,b:$('bName').value.trim()};
+  const i=tpls.findIndex(z=>z.n.toLowerCase()===n.toLowerCase());if(i>=0)tpls[i]=tp;else tpls.push(tp);tpls=tpls.slice(-20);store.set('iou.tpl',tpls);renderTpls();
+  $('tplSave').textContent=t('tplSaved');setTimeout(()=>{$('tplSave').textContent=t('tplSave')},1500);
+});
 function showMake(){
   $('vMake').hidden=false;$('vAns').hidden=true;$('vAttn').hidden=true;
-  const me=store.get('iou.me',{});$('lName').value=me.n||'';$('lPhone').value=me.p||'';
+  const me=store.get('iou.me',{});if(!$('lName').value)$('lName').value=me.n||'';if(!$('lPhone').value)$('lPhone').value=me.p||'';
   $('base').value=store.get('iou.base','');
-  renderKinds();renderLedger();
+  renderKinds();renderLedger();renderTpls();
+  if(lastMade&&!$('made').hidden){$('mSlip').replaceChildren(slip(lastMade,'wait'));$('mWa').href=wa('',sendText(lastMade))}
+  if(escE){updEsc();$('eWhat').textContent=escE.o.b+' · '+escE.o.w+' · '+stWord(escE)}
 }
+let lastMade=null;
 $('base').addEventListener('change',e=>{const v=e.target.value.trim();store.set('iou.base',/^https:\/\//.test(v)?v.split('#')[0]:'')});
 $('f').addEventListener('submit',ev=>{
   ev.preventDefault();
   const p=phone($('lPhone').value);if(p.length<9){$('lPhone').focus();return}
-  const a=KINDS[kind].amt?parseFloat($('amt').value.replace(/[^\d.]/g,'')):0;
+  const a=AMT[kind]?parseFloat($('amt').value.replace(/[^\d.]/g,'')):0;
   store.set('iou.me',{n:$('lName').value.trim(),p:$('lPhone').value.trim()});
   const id=Array.from(crypto.getRandomValues(new Uint8Array(5)),x=>A[x&31]).join('');
-  const o={v:2,i:id,k:kind,l:$('lName').value.trim(),p,b:$('bName').value.trim(),w:$('what').value.trim()};
+  const o={v:2,i:id,k:kind,g:LANG,l:$('lName').value.trim(),p,b:$('bName').value.trim(),w:$('what').value.trim()};
   if(a>0)o.a=a;if($('due').value)o.d=$('due').value;if($('terms').value.trim())o.t=$('terms').value.trim();if($('selfie').checked)o.s=1;{const L=$('list').value.split('\n').map(x=>x.trim().slice(0,80)).filter(Boolean).slice(0,12);if(L.length)o.c=L}
-  ledger.push({o,s:'wait',t:Date.now()});save();renderLedger();
+  ledger.push({o,s:'wait',t:Date.now()});save();renderLedger();lastMade=o;
   $('mSlip').replaceChildren(slip(o,'wait'));
   $('mWa').href=wa('',sendText(o));
-  $('mCopy').onclick=async()=>{try{await navigator.clipboard.writeText(linkFor(o));$('mCopy').textContent='Copied'}catch(e){$('mCopy').textContent='Copy blocked: use Send'}setTimeout(()=>$('mCopy').textContent='Copy link',2000)};
+  $('mCopy').onclick=async()=>{try{await navigator.clipboard.writeText(linkFor(o));$('mCopy').textContent=t('copied')}catch(e){$('mCopy').textContent=t('copyBlocked')}setTimeout(()=>$('mCopy').textContent=t('copy'),2000)};
   $('made').hidden=false;$('made').scrollIntoView({behavior:'smooth',block:'start'});
-  for(const k of ['bName','what','amt','due','terms','list'])$(k).value='';
+  for(const k of ['bName','what','amt','due','terms','list','tplName'])$(k).value='';
 });
 $('aNew').addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'',location.pathname+location.search);showMake();scrollTo(0,0)});
 
+/* ---------- Escalation ---------- */
 let escE=null;
-const stWord=e=>e.s==='yes'?'Agreed (Yes)':e.s==='no'?'Declined (No)':'No answer yet';
+const stWord=e=>e.s==='yes'?t('stwYes'):e.s==='no'?t('stwNo'):t('stwWait');
 function escMsg(){
   const e=escE,o=e.o,me=store.get('iou.me',{});
-  const x={to:$('eTo').value.trim(),why:$('eWhy').value,n:$('eNote').value.trim(),st:e.s,by:me.n||o.l,at:new Date().toISOString().slice(0,10),sent:e.t?new Date(e.t).toISOString().slice(0,10):''};
+  const x={to:$('eTo').value.trim(),why:$('eWhy').value,n:$('eNote').value.trim(),st:e.s,by:me.n||o.l,at:new Date().toISOString().slice(0,10),sent:e.t?new Date(e.t).toISOString().slice(0,10):'',g:LANG};
   const link=base()+'#'+enc(Object.assign({},o,{e:x}));
-  const lines=['*FOR YOUR ATTENTION*'+(x.to?' – '+x.to:''),'From: '+x.by,'Re: '+K(o).n+' with '+o.b+': '+summary(o),'Status: '+stWord(e)+(x.sent?' (sent '+date(x.sent)+')':''),'Reason: '+x.why];
-  if(x.n)lines.push('Note: '+x.n);
-  if(o.c&&o.c.length)lines.push('Checklist: '+o.c.join('; '));
-  lines.push(ref(o),'View the agreement: '+link);
+  const lines=['*'+t('attnCaps')+'*'+(x.to?' – '+x.to:''),t('mFrom')+': '+x.by,t('mRe')+': '+t('mWith',KL(o.k).n,o.b,summary(o)),t('mStatus')+': '+stWord(e)+(x.sent?' ('+t('mSent',date(x.sent))+')':''),t('mReason')+': '+t(x.why)];
+  if(x.n)lines.push(t('mNote')+': '+x.n);
+  if(o.c&&o.c.length)lines.push(t('checklist')+': '+o.c.join('; '));
+  lines.push(ref(o),t('mView')+': '+link);
   return {text:lines.join('\n'),x};
 }
 function updEsc(){if(escE)$('eSend').href=wa(phone($('ePh').value)||'',escMsg().text)}
 function openEsc(e){
   escE=e;const last=store.get('iou.esc',{});
   $('eTo').value=last.to||'';$('ePh').value=last.ph||'';$('eNote').value='';
-  $('eWhy').value=e.s==='no'?'Declined':e.s==='yes'?'Agreed, but not done or not paid':'No answer received';
+  $('eWhy').value=e.s==='no'?'r2':e.s==='yes'?'r3':'r1';
   $('eWhat').textContent=e.o.b+' · '+e.o.w+' · '+stWord(e);
   $('esc').hidden=false;updEsc();$('esc').scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -402,27 +1018,33 @@ $('ef').addEventListener('submit',e=>e.preventDefault());
 
 function showAttn(o){
   const x=o.e;$('vAttn').hidden=false;$('vMake').hidden=true;$('vAns').hidden=true;
-  $('tLede').textContent=x.by+' has escalated an agreement with '+o.b+' to you'+(x.to?' ('+x.to+')':'')+'.';
+  $('tLede').textContent=t('tLede',x.by,o.b)+(x.to?' ('+x.to+')':'');
   const box=$('tBox');box.replaceChildren();
-  const h=document.createElement('span');h.className='h';h.textContent='FOR YOUR ATTENTION';box.append(h);
-  const rows=[['Reason',x.why],['Status',x.st==='yes'?'Agreed (Yes)':x.st==='no'?'Declined (No)':'No answer yet'],['Escalated',date(x.at)]];
-  if(x.sent)rows.splice(2,0,['Sent to '+o.b,date(x.sent)]);
+  const h=document.createElement('span');h.className='h';h.textContent=t('attnCaps');box.append(h);
+  const why=/^r[1-6]$/.test(x.why)?t(x.why):x.why;
+  const rows=[[t('rReason'),why],[t('rStatus'),x.st==='yes'?t('stwYes'):x.st==='no'?t('stwNo'):t('stwWait')],[t('rEsc'),date(x.at)]];
+  if(x.sent)rows.splice(2,0,[t('rSentTo',o.b),date(x.sent)]);
   for(const [k,v] of rows){const r=document.createElement('div');r.className='row';const a=document.createElement('span');a.textContent=k;const b=document.createElement('b');b.textContent=v;r.append(a,b);box.append(r)}
   if(x.n){const n=document.createElement('div');n.textContent='"'+x.n+'"';n.style.cssText='font-style:italic;margin-top:4px';box.append(n)}
   $('tSlip').replaceChildren(slip(o,x.st==='yes'||x.st==='no'?x.st:'wait'));
-  $('tFrom').textContent=x.by;
-  const r='Re: FOR YOUR ATTENTION, '+o.b+' – '+o.w+' ('+ref(o)+')';
-  $('tAck').href=wa(o.p,r+'\nNoted. I will deal with it.');
+  $('tNote').textContent=t('attnNote',x.by);
+  const r=t('mRe')+': '+t('attnCaps')+', '+o.b+' – '+o.w+' ('+ref(o)+')';
+  $('tAck').href=wa(o.p,r+'\n'+t('ackMsg'));
   $('tReply').href=wa(o.p,r+'\n');
 }
 
-function route(){
+/* ---------- Routing ---------- */
+function route(keep){
   const h=location.hash.slice(1);
-  if(h.length>20){try{let o=dec(h);if(o&&o.v===1){o={v:2,i:o.i,k:'loan',l:o.l,p:o.p,b:o.b,w:o.f||'Loan of money',a:o.a,d:o.d,t:o.t}}if(o&&o.i&&o.w){if(o.e)showAttn(o);else showAns(o);return}}catch(e){}}
+  if(h.length>20){try{let o=dec(h);if(o&&o.v===1){o={v:2,i:o.i,k:'loan',l:o.l,p:o.p,b:o.b,w:o.f||'Loan of money',a:o.a,d:o.d,t:o.t}}
+    if(o&&o.i&&o.w){
+      if(!langPicked){const g=(o.e&&o.e.g)||o.g;if(g&&I18N[g]&&g!==LANG){LANG=g;applyStatic()}}
+      if(o.e)showAttn(o);else showAns(o,keep===true);return}}catch(e){}}
   showMake();
 }
-addEventListener('hashchange',route);
-route();
+addEventListener('hashchange',()=>route(false));
+applyStatic();
+route(false);
 }
 </script>
 </body>
