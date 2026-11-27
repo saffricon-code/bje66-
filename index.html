@@ -84,6 +84,8 @@ select{appearance:auto}
 .langs select{appearance:auto;background:transparent;color:#fff;border:0;font:600 15px Inter,sans-serif;min-height:36px;padding:0 4px;width:auto;cursor:pointer}
 .langs select option{color:#111b21}
 .langs select:focus-visible{outline:3px solid #25d366;outline-offset:1px}
+.pickbtn{min-height:44px;font-size:15px}
+#recent .kind{font-size:14px;min-height:36px}
 .tplrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}.tplrow .btn{width:auto;padding:0 18px}
 .tpl{display:inline-flex;border-radius:99px;border:1px solid var(--teal);overflow:hidden}.tpl .kind{border:0;border-radius:0;color:var(--teal);font-weight:600}.tpl .x{border:0;background:transparent;color:var(--mute);min-width:40px;min-height:40px;font-size:18px;cursor:pointer;border-inline-start:1px solid var(--rule)}
 @media(max-width:480px){.tplrow{grid-template-columns:1fr}}
@@ -157,7 +159,12 @@ select{appearance:auto}
       <p style="font-size:14px;font-weight:500;margin:0 0 6px" data-t="fKind"></p>
       <div class="kinds" id="kinds"></div>
     </div>
-    <label><span data-t="fWho"></span><input id="bName" required data-tp="fWhoPh"></label>
+    <div class="kinds" id="recent" hidden></div>
+    <div class="two">
+      <label><span data-t="fWho"></span><input id="bName" required data-tp="fWhoPh" autocomplete="off"></label>
+      <label><span data-t="fTheirPh"></span><input id="bPhone" inputmode="tel" placeholder="082 123 4567" autocomplete="off"></label>
+    </div>
+    <button class="btn sec pickbtn" type="button" id="pickC" hidden data-t="pick"></button>
     <label><span id="wLabel"></span><textarea id="what" required rows="3"></textarea></label>
     <div class="two">
       <label id="amtL"><span data-t="fAmt"></span><input id="amt" inputmode="decimal" placeholder="0"></label>
@@ -190,6 +197,7 @@ select{appearance:auto}
         <label><span data-t="eTo"></span><input id="eTo" required data-tp="eToPh"></label>
         <label><span data-t="ePh"></span><input id="ePh" inputmode="tel" placeholder="082 123 4567"></label>
       </div>
+      <button class="btn sec pickbtn" type="button" id="pickE" hidden data-t="pick"></button>
       <label><span data-t="eWhy"></span><select id="eWhy">
         <option value="r1" data-t="r1"></option><option value="r2" data-t="r2"></option><option value="r3" data-t="r3"></option><option value="r4" data-t="r4"></option><option value="r5" data-t="r5"></option><option value="r6" data-t="r6"></option>
       </select></label>
@@ -214,6 +222,7 @@ select{appearance:auto}
 {
 const I18N = {
 en:{
+ fTheirPh:"Their WhatsApp number (optional)",pick:"Pick from contacts",recent:"Recent",
  tplH:"My templates",tplName:"Save as template (optional)",tplNamePh:"e.g. Night shift Pivot 2",tplSave:"Save template",tplSaved:"Saved",tplNeed:"Give the template a name first.",tplDel:"Remove template",
  app:'yesno',tag:'Agreements with one tap',yes:'Yes',no:'No',
  askAgree:'Do you agree?',askTake:'Do you take over?',askAns:'Your answer?',
@@ -270,6 +279,7 @@ en:{
   other:{n:'Promise or other',w:'Agreement',wl:'What\'s agreed',ph:'Meet at the co-op at 8 on Saturday',dl:'By when'}}
 },
 af:{
+ fTheirPh:"Hulle WhatsApp-nommer (opsioneel)",pick:"Kies uit kontakte",recent:"Onlangs",
  tplH:"My sjablone",tplName:"Stoor as sjabloon (opsioneel)",tplNamePh:"bv. Nagskof Spil 2",tplSave:"Stoor sjabloon",tplSaved:"Gestoor",tplNeed:"Gee eers die sjabloon 'n naam.",tplDel:"Verwyder sjabloon",
  app:'yesno',tag:'Ooreenkomste met een tik',yes:'Ja',no:'Nee',
  askAgree:'Stem jy saam?',askTake:'Neem jy oor?',askAns:'Jou antwoord?',
@@ -326,6 +336,7 @@ af:{
   other:{n:'Belofte of ander',w:'Ooreenkoms',wl:'Wat ooreengekom is',ph:'Ontmoet Saterdag om 8 by die koöperasie',dl:'Teen wanneer'}}
 },
 es:{
+ fTheirPh:"Su número de WhatsApp (opcional)",pick:"Elegir de contactos",recent:"Recientes",
  tplH:"Mis plantillas",tplName:"Guardar como plantilla (opcional)",tplNamePh:"p. ej. Turno de noche Pívot 2",tplSave:"Guardar plantilla",tplSaved:"Guardada",tplNeed:"Primero ponle un nombre a la plantilla.",tplDel:"Quitar plantilla",
  app:'yesno',tag:'Acuerdos con un toque',yes:'Sí',no:'No',
  askAgree:'¿Estás de acuerdo?',askTake:'¿Tomas el relevo?',askAns:'¿Tu respuesta?',
@@ -382,6 +393,7 @@ es:{
   other:{n:'Promesa u otro',w:'Acuerdo',wl:'Lo acordado',ph:'Vernos en la cooperativa a las 8 el sábado',dl:'Para cuándo'}}
 },
 fr:{
+ fTheirPh:"Son numéro WhatsApp (facultatif)",pick:"Choisir dans les contacts",recent:"Récents",
  tplH:"Mes modèles",tplName:"Enregistrer comme modèle (facultatif)",tplNamePh:"ex. Équipe de nuit Pivot 2",tplSave:"Enregistrer le modèle",tplSaved:"Enregistré",tplNeed:"Donnez d'abord un nom au modèle.",tplDel:"Supprimer le modèle",
  app:'yesno',tag:'Des accords en un geste',yes:'Oui',no:'Non',
  askAgree:'Êtes-vous d\'accord ?',askTake:'Prenez-vous la relève ?',askAns:'Votre réponse ?',
@@ -438,6 +450,7 @@ fr:{
   other:{n:'Promesse ou autre',w:'Accord',wl:'Ce qui est convenu',ph:'Rendez-vous à la coopérative samedi à 8 h',dl:'Pour quand'}}
 },
 pt:{
+ fTheirPh:"Número de WhatsApp da pessoa (opcional)",pick:"Escolher dos contatos",recent:"Recentes",
  tplH:"Meus modelos",tplName:"Salvar como modelo (opcional)",tplNamePh:"ex. Turno da noite Pivô 2",tplSave:"Salvar modelo",tplSaved:"Salvo",tplNeed:"Dê um nome ao modelo primeiro.",tplDel:"Remover modelo",
  app:'yesno',tag:'Acordos com um toque',yes:'Sim',no:'Não',
  askAgree:'Você concorda?',askTake:'Você assume o turno?',askAns:'Sua resposta?',
@@ -494,6 +507,7 @@ pt:{
   other:{n:'Promessa ou outro',w:'Acordo',wl:'O que foi combinado',ph:'Encontro na cooperativa às 8 no sábado',dl:'Até quando'}}
 },
 de:{
+ fTheirPh:"WhatsApp-Nummer der Person (optional)",pick:"Aus Kontakten wählen",recent:"Zuletzt",
  tplH:"Meine Vorlagen",tplName:"Als Vorlage speichern (optional)",tplNamePh:"z. B. Nachtschicht Pivot 2",tplSave:"Vorlage speichern",tplSaved:"Gespeichert",tplNeed:"Geben Sie der Vorlage zuerst einen Namen.",tplDel:"Vorlage entfernen",
  app:'yesno',tag:'Vereinbarungen mit einem Tipp',yes:'Ja',no:'Nein',
  askAgree:'Sind Sie einverstanden?',askTake:'Übernehmen Sie?',askAns:'Ihre Antwort?',
@@ -550,6 +564,7 @@ de:{
   other:{n:'Versprechen oder Sonstiges',w:'Vereinbarung',wl:'Was vereinbart ist',ph:'Treffen am Samstag um 8 bei der Genossenschaft',dl:'Bis wann'}}
 },
 zh:{
+ fTheirPh:"对方的 WhatsApp 号码（可选）",pick:"从通讯录选择",recent:"最近",
  tplH:"我的模板",tplName:"另存为模板（可选）",tplNamePh:"例如：2号喷灌机夜班",tplSave:"保存模板",tplSaved:"已保存",tplNeed:"请先给模板起个名字。",tplDel:"删除模板",
  app:'yesno',tag:'一键达成协议',yes:'是',no:'否',
  askAgree:'你同意吗？',askTake:'你接班吗？',askAns:'你的回答？',
@@ -606,6 +621,7 @@ zh:{
   other:{n:'承诺或其他',w:'协议',wl:'约定的内容',ph:'周六8点在合作社见面',dl:'截止时间'}}
 },
 hi:{
+ fTheirPh:"उनका WhatsApp नंबर (वैकल्पिक)",pick:"संपर्कों से चुनें",recent:"हाल के",
  tplH:"मेरे टेम्पलेट",tplName:"टेम्पलेट के रूप में सेव करें (वैकल्पिक)",tplNamePh:"जैसे: रात की शिफ़्ट पिवट 2",tplSave:"टेम्पलेट सेव करें",tplSaved:"सेव हो गया",tplNeed:"पहले टेम्पलेट का नाम दें।",tplDel:"टेम्पलेट हटाएँ",
  app:'yesno',tag:'एक टैप में समझौते',yes:'हाँ',no:'ना',
  askAgree:'क्या आप सहमत हैं?',askTake:'क्या आप ज़िम्मेदारी लेंगे?',askAns:'आपका जवाब?',
@@ -662,6 +678,7 @@ hi:{
   other:{n:'वादा या अन्य',w:'समझौता',wl:'क्या तय हुआ',ph:'शनिवार 8 बजे सहकारी समिति पर मिलना',dl:'कब तक'}}
 },
 ar:{
+ fTheirPh:"رقم واتساب الخاص به (اختياري)",pick:"اختر من جهات الاتصال",recent:"الأخيرة",
  tplH:"قوالبي",tplName:"احفظ كقالب (اختياري)",tplNamePh:"مثال: المناوبة الليلية المرشة 2",tplSave:"احفظ القالب",tplSaved:"تم الحفظ",tplNeed:"سمِّ القالب أولًا.",tplDel:"احذف القالب",
  app:'yesno',tag:'اتفاقات بلمسة واحدة',yes:'نعم',no:'لا',
  askAgree:'هل توافق؟',askTake:'هل تستلم المناوبة؟',askAns:'ما إجابتك؟',
@@ -718,6 +735,7 @@ ar:{
   other:{n:'وعد أو غيره',w:'اتفاق',wl:'ما تم الاتفاق عليه',ph:'نلتقي عند التعاونية الساعة 8 يوم السبت',dl:'حتى متى'}}
 },
 ru:{
+ fTheirPh:"Номер WhatsApp (необязательно)",pick:"Выбрать из контактов",recent:"Недавние",
  tplH:"Мои шаблоны",tplName:"Сохранить как шаблон (необязательно)",tplNamePh:"напр. Ночная смена, пивот 2",tplSave:"Сохранить шаблон",tplSaved:"Сохранено",tplNeed:"Сначала дайте шаблону название.",tplDel:"Удалить шаблон",
  app:'yesno',tag:'Договорённости одним касанием',yes:'Да',no:'Нет',
  askAgree:'Вы согласны?',askTake:'Принимаете смену?',askAns:'Ваш ответ?',
@@ -931,7 +949,7 @@ function renderLedger(){
     const m=it.querySelector('.mini');
     const b=(label,f)=>{const x=document.createElement('button');x.type='button';x.textContent=label;x.onclick=f;m.append(x)};
     if(e.x&&e.x.length){const ch=document.createElement('span');ch.className='chip esc';ch.textContent=t('chipEsc');ch.style.marginLeft='6px';c.after(ch)}
-    const a=document.createElement('a');a.textContent=t('resend');a.target='_blank';a.rel='noopener';a.href=wa('',sendText(o));m.append(a);
+    const a=document.createElement('a');a.textContent=t('resend');a.target='_blank';a.rel='noopener';a.href=wa(e.ph||'',sendText(o));m.append(a);
     if(e.s!=='yes')b(t('markYes'),()=>{e.s='yes';save();renderLedger()});
     if(e.s!=='no')b(t('markNo'),()=>{e.s='no';save();renderLedger()});
     if(e.s!=='wait')b(t('undo'),()=>{e.s='wait';save();renderLedger()});
@@ -940,6 +958,20 @@ function renderLedger(){
     L.append(it);
   }
 }
+/* ---------- Contacts ---------- */
+const canPick='contacts' in navigator&&'ContactsManager' in window;
+async function pickContact(nameEl,phoneEl,after){try{const r=await navigator.contacts.select(['name','tel'],{multiple:false});if(r&&r[0]){const c=r[0];if(nameEl&&c.name&&c.name[0])nameEl.value=c.name[0];if(c.tel&&c.tel[0])phoneEl.value=c.tel[0];if(after)after()}}catch(e){}}
+$('pickC').hidden=!canPick;$('pickE').hidden=!canPick;
+$('pickC').onclick=()=>pickContact($('bName'),$('bPhone'));
+$('pickE').onclick=()=>pickContact($('eTo'),$('ePh'),updEsc);
+let people=store.get('iou.people',[]);
+function renderRecent(){
+  const box=$('recent');box.replaceChildren();box.hidden=!people.length;if(!people.length)return;
+  const l=document.createElement('span');l.textContent=t('recent')+':';l.style.cssText='font-size:13px;color:var(--mute);align-self:center';box.append(l);
+  for(const pp of people.slice(0,8)){const b=document.createElement('button');b.type='button';b.className='kind';b.textContent=pp.n;b.onclick=()=>{$('bName').value=pp.n;$('bPhone').value=pp.p||''};box.append(b)}
+}
+function rememberPerson(n,p){if(!n)return;people=people.filter(x=>x.n.toLowerCase()!==n.toLowerCase());people.unshift({n,p:p||''});people=people.slice(0,20);store.set('iou.people',people);renderRecent()}
+
 /* ---------- Templates ---------- */
 let tpls=store.get('iou.tpl',[]);
 function renderTpls(){
@@ -961,11 +993,11 @@ function showMake(){
   $('vMake').hidden=false;$('vAns').hidden=true;$('vAttn').hidden=true;
   const me=store.get('iou.me',{});if(!$('lName').value)$('lName').value=me.n||'';if(!$('lPhone').value)$('lPhone').value=me.p||'';
   $('base').value=store.get('iou.base','');
-  renderKinds();renderLedger();renderTpls();
-  if(lastMade&&!$('made').hidden){$('mSlip').replaceChildren(slip(lastMade,'wait'));$('mWa').href=wa('',sendText(lastMade))}
+  renderKinds();renderLedger();renderTpls();renderRecent();
+  if(lastMade&&!$('made').hidden){$('mSlip').replaceChildren(slip(lastMade,'wait'));$('mWa').href=wa(lastPh,sendText(lastMade))}
   if(escE){updEsc();$('eWhat').textContent=escE.o.b+' · '+escE.o.w+' · '+stWord(escE)}
 }
-let lastMade=null;
+let lastMade=null,lastPh='';
 $('base').addEventListener('change',e=>{const v=e.target.value.trim();store.set('iou.base',/^https:\/\//.test(v)?v.split('#')[0]:'')});
 $('f').addEventListener('submit',ev=>{
   ev.preventDefault();
@@ -975,12 +1007,13 @@ $('f').addEventListener('submit',ev=>{
   const id=Array.from(crypto.getRandomValues(new Uint8Array(5)),x=>A[x&31]).join('');
   const o={v:2,i:id,k:kind,g:LANG,l:$('lName').value.trim(),p,b:$('bName').value.trim(),w:$('what').value.trim()};
   if(a>0)o.a=a;if($('due').value)o.d=$('due').value;if($('terms').value.trim())o.t=$('terms').value.trim();if($('selfie').checked)o.s=1;{const L=$('list').value.split('\n').map(x=>x.trim().slice(0,80)).filter(Boolean).slice(0,12);if(L.length)o.c=L}
-  ledger.push({o,s:'wait',t:Date.now()});save();renderLedger();lastMade=o;
+  const bp=phone($('bPhone').value);rememberPerson(o.b,$('bPhone').value.trim());
+  ledger.push({o,s:'wait',t:Date.now(),ph:bp.length>=9?bp:''});save();renderLedger();lastMade=o;lastPh=bp.length>=9?bp:'';
   $('mSlip').replaceChildren(slip(o,'wait'));
-  $('mWa').href=wa('',sendText(o));
+  $('mWa').href=wa(lastPh,sendText(o));
   $('mCopy').onclick=async()=>{try{await navigator.clipboard.writeText(linkFor(o));$('mCopy').textContent=t('copied')}catch(e){$('mCopy').textContent=t('copyBlocked')}setTimeout(()=>$('mCopy').textContent=t('copy'),2000)};
   $('made').hidden=false;$('made').scrollIntoView({behavior:'smooth',block:'start'});
-  for(const k of ['bName','what','amt','due','terms','list','tplName'])$(k).value='';
+  for(const k of ['bName','bPhone','what','amt','due','terms','list','tplName'])$(k).value='';
 });
 $('aNew').addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'',location.pathname+location.search);showMake();scrollTo(0,0)});
 
