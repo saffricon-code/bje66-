@@ -84,6 +84,8 @@ select{appearance:auto}
 .langs select{appearance:auto;background:transparent;color:#fff;border:0;font:600 15px Inter,sans-serif;min-height:36px;padding:0 4px;width:auto;cursor:pointer}
 .langs select option{color:#111b21}
 .langs select:focus-visible{outline:3px solid #25d366;outline-offset:1px}
+#kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#kinds .kind:last-child:nth-child(odd){grid-column:1/-1}#kinds .kind{width:100%;min-height:52px;padding:6px 10px;text-align:center;line-height:1.2}
+.foot{text-align:center;font-size:13px;color:var(--mute);padding:8px 16px 32px}
 .pickbtn{min-height:44px;font-size:15px}
 #recent .kind{font-size:14px;min-height:36px}
 .tplrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}.tplrow .btn{width:auto;padding:0 18px}
@@ -93,7 +95,7 @@ select{appearance:auto}
 </style>
 </head>
 <body>
-<header class="topbar"><span class="dot" style="background:#fff;padding:2px"><svg width="32" height="32" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2 A48 48 0 0 0 50 98 Z" fill="#00A884"/><path d="M50 2 A48 48 0 0 1 50 98 Z" fill="#E5383B"/><path d="M20 51 L31 62 L44 38" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 38 L78 62 M78 38 L60 62" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg></span><span><span data-t="app" style="letter-spacing:.01em">yesno</span><small data-t="tag">Agreements with one tap</small></span>
+<header class="topbar"><span class="dot" style="background:#fff;width:42px;height:42px;padding:0;box-sizing:border-box"><svg width="36" height="36" style="display:block" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2 A48 48 0 0 0 50 98 Z" fill="#00A884"/><path d="M50 2 A48 48 0 0 1 50 98 Z" fill="#E5383B"/><path d="M20 51 L31 62 L44 38" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 38 L78 62 M78 38 L60 62" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg></span><span><span data-t="app" style="letter-spacing:.01em">yesno</span><small data-t="tag">Agreements with one tap</small></span>
   <label class="langs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><select id="lang" aria-label="Language"><option value="en">English</option><option value="af">Afrikaans</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="ar">العربية</option><option value="ru">Русский</option></select></label>
 </header>
 <main class="wrap">
@@ -218,6 +220,7 @@ select{appearance:auto}
 </section>
 
 </main>
+<footer class="foot">© 2026 BJ Engelbrecht. All rights reserved.<br>yesno is the property of BJ Engelbrecht.</footer>
 <script>
 {
 const I18N = {
@@ -275,7 +278,7 @@ en:{
   loan:{n:'Money loan',w:'Loan of money',wl:'What it\'s for',ph:'Car repairs',dl:'Repay by'},
   item:{n:'Borrow an item',w:'Borrowed item',wl:'Which item',ph:'Trailer and spare wheel',dl:'Return by'},
   job:{n:'Job or work',w:'Job to be done',wl:'The job',ph:'Fix the farm gate and paint it',dl:'Done by'},
-  sale:{n:'Sale',w:'Sale',wl:'What is sold',ph:'10 bags of feed',dl:'Pay by'},
+  sale:{n:'Buy and sell',w:'Buy and sell',wl:'What is sold',ph:'10 bags of feed',dl:'Pay by'},
   other:{n:'Promise or other',w:'Agreement',wl:'What\'s agreed',ph:'Meet at the co-op at 8 on Saturday',dl:'By when'}}
 },
 af:{
@@ -332,7 +335,7 @@ af:{
   loan:{n:'Geldlening',w:'Lening van geld',wl:'Waarvoor dit is',ph:'Motorherstelwerk',dl:'Betaal terug teen'},
   item:{n:'Leen \'n item',w:'Geleende item',wl:'Watter item',ph:'Sleepwa en noodwiel',dl:'Bring terug teen'},
   job:{n:'Werk of taak',w:'Werk om te doen',wl:'Die werk',ph:'Herstel die plaashek en verf dit',dl:'Klaar teen'},
-  sale:{n:'Verkoping',w:'Verkoping',wl:'Wat verkoop word',ph:'10 sakke voer',dl:'Betaal teen'},
+  sale:{n:'Koop en verkoop',w:'Koop en verkoop',wl:'Wat verkoop word',ph:'10 sakke voer',dl:'Betaal teen'},
   other:{n:'Belofte of ander',w:'Ooreenkoms',wl:'Wat ooreengekom is',ph:'Ontmoet Saterdag om 8 by die koöperasie',dl:'Teen wanneer'}}
 },
 es:{
@@ -389,7 +392,7 @@ es:{
   loan:{n:'Préstamo de dinero',w:'Préstamo de dinero',wl:'Para qué es',ph:'Reparación del coche',dl:'Devolver antes del'},
   item:{n:'Prestar un objeto',w:'Objeto prestado',wl:'Qué objeto',ph:'Remolque y rueda de repuesto',dl:'Devolver antes del'},
   job:{n:'Trabajo o tarea',w:'Trabajo por hacer',wl:'El trabajo',ph:'Arreglar y pintar el portón de la finca',dl:'Terminado antes del'},
-  sale:{n:'Venta',w:'Venta',wl:'Qué se vende',ph:'10 sacos de pienso',dl:'Pagar antes del'},
+  sale:{n:'Compra y venta',w:'Compra y venta',wl:'Qué se vende',ph:'10 sacos de pienso',dl:'Pagar antes del'},
   other:{n:'Promesa u otro',w:'Acuerdo',wl:'Lo acordado',ph:'Vernos en la cooperativa a las 8 el sábado',dl:'Para cuándo'}}
 },
 fr:{
@@ -446,7 +449,7 @@ fr:{
   loan:{n:'Prêt d\'argent',w:'Prêt d\'argent',wl:'Pour quoi',ph:'Réparation de la voiture',dl:'À rembourser avant le'},
   item:{n:'Prêt d\'un objet',w:'Objet prêté',wl:'Quel objet',ph:'Remorque et roue de secours',dl:'À rendre avant le'},
   job:{n:'Travail ou tâche',w:'Travail à faire',wl:'Le travail',ph:'Réparer et peindre le portail de la ferme',dl:'Terminé avant le'},
-  sale:{n:'Vente',w:'Vente',wl:'Ce qui est vendu',ph:'10 sacs d\'aliments',dl:'À payer avant le'},
+  sale:{n:'Achat et vente',w:'Achat et vente',wl:'Ce qui est vendu',ph:'10 sacs d\'aliments',dl:'À payer avant le'},
   other:{n:'Promesse ou autre',w:'Accord',wl:'Ce qui est convenu',ph:'Rendez-vous à la coopérative samedi à 8 h',dl:'Pour quand'}}
 },
 pt:{
@@ -503,7 +506,7 @@ pt:{
   loan:{n:'Empréstimo de dinheiro',w:'Empréstimo de dinheiro',wl:'Para quê',ph:'Conserto do carro',dl:'Devolver até'},
   item:{n:'Emprestar um item',w:'Item emprestado',wl:'Qual item',ph:'Reboque e estepe',dl:'Devolver até'},
   job:{n:'Trabalho ou serviço',w:'Serviço a fazer',wl:'O serviço',ph:'Consertar e pintar o portão da fazenda',dl:'Pronto até'},
-  sale:{n:'Venda',w:'Venda',wl:'O que é vendido',ph:'10 sacos de ração',dl:'Pagar até'},
+  sale:{n:'Compra e venda',w:'Compra e venda',wl:'O que é vendido',ph:'10 sacos de ração',dl:'Pagar até'},
   other:{n:'Promessa ou outro',w:'Acordo',wl:'O que foi combinado',ph:'Encontro na cooperativa às 8 no sábado',dl:'Até quando'}}
 },
 de:{
@@ -560,7 +563,7 @@ de:{
   loan:{n:'Geld leihen',w:'Geldleihe',wl:'Wofür',ph:'Autoreparatur',dl:'Zurückzahlen bis'},
   item:{n:'Etwas ausleihen',w:'Geliehener Gegenstand',wl:'Welcher Gegenstand',ph:'Anhänger und Ersatzrad',dl:'Zurückgeben bis'},
   job:{n:'Arbeit oder Auftrag',w:'Zu erledigende Arbeit',wl:'Die Arbeit',ph:'Hoftor reparieren und streichen',dl:'Fertig bis'},
-  sale:{n:'Verkauf',w:'Verkauf',wl:'Was verkauft wird',ph:'10 Sack Futter',dl:'Bezahlen bis'},
+  sale:{n:'Kauf und Verkauf',w:'Kauf und Verkauf',wl:'Was verkauft wird',ph:'10 Sack Futter',dl:'Bezahlen bis'},
   other:{n:'Versprechen oder Sonstiges',w:'Vereinbarung',wl:'Was vereinbart ist',ph:'Treffen am Samstag um 8 bei der Genossenschaft',dl:'Bis wann'}}
 },
 zh:{
@@ -674,7 +677,7 @@ hi:{
   loan:{n:'पैसे उधार',w:'पैसे का उधार',wl:'किस लिए',ph:'कार की मरम्मत',dl:'लौटाने की तारीख'},
   item:{n:'चीज़ उधार',w:'उधार ली गई चीज़',wl:'कौन सी चीज़',ph:'ट्रेलर और स्पेयर पहिया',dl:'लौटाने की तारीख'},
   job:{n:'काम',w:'करने का काम',wl:'काम',ph:'खेत का गेट ठीक करके रंगना',dl:'पूरा होने की तारीख'},
-  sale:{n:'बिक्री',w:'बिक्री',wl:'क्या बेचा गया',ph:'चारे की 10 बोरियाँ',dl:'भुगतान की तारीख'},
+  sale:{n:'ख़रीद-बिक्री',w:'ख़रीद-बिक्री',wl:'क्या बेचा गया',ph:'चारे की 10 बोरियाँ',dl:'भुगतान की तारीख'},
   other:{n:'वादा या अन्य',w:'समझौता',wl:'क्या तय हुआ',ph:'शनिवार 8 बजे सहकारी समिति पर मिलना',dl:'कब तक'}}
 },
 ar:{
@@ -731,7 +734,7 @@ ar:{
   loan:{n:'قرض مالي',w:'قرض مالي',wl:'لأي غرض',ph:'إصلاح السيارة',dl:'السداد قبل'},
   item:{n:'استعارة غرض',w:'غرض مُعار',wl:'أي غرض',ph:'مقطورة وإطار احتياطي',dl:'الإرجاع قبل'},
   job:{n:'عمل أو مهمة',w:'عمل مطلوب',wl:'العمل',ph:'إصلاح بوابة المزرعة وطلاؤها',dl:'الإنجاز قبل'},
-  sale:{n:'بيع',w:'بيع',wl:'ما الذي يُباع',ph:'10 أكياس علف',dl:'الدفع قبل'},
+  sale:{n:'بيع وشراء',w:'بيع وشراء',wl:'ما الذي يُباع',ph:'10 أكياس علف',dl:'الدفع قبل'},
   other:{n:'وعد أو غيره',w:'اتفاق',wl:'ما تم الاتفاق عليه',ph:'نلتقي عند التعاونية الساعة 8 يوم السبت',dl:'حتى متى'}}
 },
 ru:{
@@ -788,7 +791,7 @@ ru:{
   loan:{n:'Денежный заём',w:'Заём денег',wl:'На что',ph:'Ремонт машины',dl:'Вернуть до'},
   item:{n:'Одолжить вещь',w:'Одолженная вещь',wl:'Какая вещь',ph:'Прицеп и запасное колесо',dl:'Вернуть до'},
   job:{n:'Работа или задание',w:'Работа к выполнению',wl:'Работа',ph:'Починить и покрасить ворота фермы',dl:'Сделать до'},
-  sale:{n:'Продажа',w:'Продажа',wl:'Что продаётся',ph:'10 мешков корма',dl:'Оплатить до'},
+  sale:{n:'Купля-продажа',w:'Купля-продажа',wl:'Что продаётся',ph:'10 мешков корма',dl:'Оплатить до'},
   other:{n:'Обещание или другое',w:'Договорённость',wl:'О чём договорились',ph:'Встреча у кооператива в субботу в 8',dl:'К какому сроку'}}
 }
 };
