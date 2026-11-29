@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Share yesno</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#008069;color:#fff;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+a{display:inline-block;margin-top:18px;background:#25d366;color:#0b141a;font-weight:700;font-size:18px;padding:14px 26px;border-radius:12px;text-decoration:none}
+h1{font-size:34px;margin:10px 0 4px}</style></head>
+<body><main><svg viewBox="0 0 100 100" width="72" height="72" aria-hidden="true"><path d="M50 2 A48 48 0 0 0 50 98 Z" fill="#00A884"/><path d="M50 2 A48 48 0 0 1 50 98 Z" fill="#E5383B"/><path d="M20 51 L31 62 L44 38" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 38 L78 62 M78 38 L60 62" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg><h1>yesno</h1><p>Opening WhatsApp…</p><a id="go" href="#">Share yesno on WhatsApp</a></main>
+<script>
+var M={"en": "I use yesno to agree on things in writing, with one tap on WhatsApp. Free, no ads. Try it:", "af": "Ek gebruik yesno om dinge op skrif ooreen te kom, met een tik op WhatsApp. Gratis, geen advertensies. Probeer dit:", "es": "Uso yesno para acordar cosas por escrito, con un toque en WhatsApp. Gratis y sin anuncios. Pruébalo:", "fr": "J'utilise yesno pour me mettre d'accord par écrit, en un geste sur WhatsApp. Gratuit, sans pub. Essaie :", "pt": "Uso o yesno para combinar coisas por escrito, com um toque no WhatsApp. Grátis e sem anúncios. Experimente:", "de": "Ich nutze yesno, um Dinge schriftlich zu vereinbaren, mit einem Tipp auf WhatsApp. Kostenlos, ohne Werbung. Probier es aus:", "zh": "我用 yesno 在 WhatsApp 上一键把约定写下来。免费、无广告。试试看：", "hi": "मैं WhatsApp पर एक टैप में लिखित सहमति के लिए yesno इस्तेमाल करता/करती हूँ। मुफ़्त, बिना विज्ञापन। आज़माएँ:", "ar": "أستخدم yesno لتوثيق الاتفاقات كتابيًا بلمسة واحدة على واتساب. مجاني وبلا إعلانات. جرّبه:", "ru": "Я пользуюсь yesno, чтобы договариваться письменно одним касанием в WhatsApp. Бесплатно, без рекламы. Попробуй:"};
+var l=(navigator.language||'en').slice(0,2);try{var s=localStorage.getItem('iou.lang');if(s)l=JSON.parse(s)}catch(e){}
+var t=(M[l]||M.en)+' https://bje66.com';
+var u='https://wa.me/?text='+encodeURIComponent(t);
+document.getElementById('go').href=u;location.replace(u);
+</script></body></html>
