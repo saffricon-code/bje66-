@@ -86,6 +86,8 @@ select{appearance:auto}
 .langs select:focus-visible{outline:3px solid #25d366;outline-offset:1px}
 #kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#kinds .kind:last-child:nth-child(odd){grid-column:1/-1}#kinds .kind{width:100%;min-height:52px;padding:6px 10px;text-align:center;line-height:1.2}
 .foot{text-align:center;font-size:13px;color:var(--mute);padding:8px 16px 32px}
+.ribbon{background:var(--bar);padding:0 max(5vw,16px) 12px;display:flex}.rb{background:#25d366;color:#0b141a;font:700 13px Inter,sans-serif;padding:5px 12px;border-radius:99px;letter-spacing:.01em}
+.sharewrap{max-width:620px;margin:8px auto 0;padding:0 16px}
 .pickbtn{min-height:44px;font-size:15px}
 #recent .kind{font-size:14px;min-height:36px}
 .tplrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}.tplrow .btn{width:auto;padding:0 18px}
@@ -98,6 +100,7 @@ select{appearance:auto}
 <header class="topbar"><span class="dot" style="background:#fff;width:42px;height:42px;padding:0;box-sizing:border-box"><svg width="36" height="36" style="display:block" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2 A48 48 0 0 0 50 98 Z" fill="#00A884"/><path d="M50 2 A48 48 0 0 1 50 98 Z" fill="#E5383B"/><path d="M20 51 L31 62 L44 38" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 38 L78 62 M78 38 L60 62" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg></span><span><span data-t="app" style="letter-spacing:.01em">yesno</span><small data-t="tag">Agreements with one tap</small></span>
   <label class="langs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><select id="lang" aria-label="Language"><option value="en">English</option><option value="af">Afrikaans</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="ar">العربية</option><option value="ru">Русский</option></select></label>
 </header>
+<div class="ribbon"><span class="rb" data-t="freeBeta">Free app · No ads · Beta</span></div>
 <main class="wrap">
 
 <section id="vAns" hidden>
@@ -220,11 +223,15 @@ select{appearance:auto}
 </section>
 
 </main>
-<footer class="foot">© 2026 BJ Engelbrecht. All rights reserved.<br>yesno is the property of BJ Engelbrecht.</footer>
+<div class="sharewrap"><a class="btn y" id="shareApp" target="_blank" rel="noopener" data-t="shareBtn">Share yesno on WhatsApp</a></div>
+<footer class="foot">© 2026 BJ Engelbrecht. All rights reserved.<br>yesno is the property of BJ Engelbrecht.<br>Free app, no ads. Beta version, provided as is.</footer>
 <script>
 {
 const I18N = {
 en:{
+ openMsg:"Open your yesno message",
+ shareBtn:"Share yesno on WhatsApp",shareMsg:"I use yesno to agree on things in writing, with one tap on WhatsApp. Free, no ads. Try it:",
+ freeBeta:"Free app · No ads · Beta",
  fTheirPh:"Their WhatsApp number (optional)",pick:"Pick from contacts",recent:"Recent",
  tplH:"My templates",tplName:"Save as template (optional)",tplNamePh:"e.g. Night shift Pivot 2",tplSave:"Save template",tplSaved:"Saved",tplNeed:"Give the template a name first.",tplDel:"Remove template",
  app:'yesno',tag:'Agreements with one tap',yes:'Yes',no:'No',
@@ -282,6 +289,9 @@ en:{
   other:{n:'Promise or other',w:'Agreement',wl:'What\'s agreed',ph:'Meet at the co-op at 8 on Saturday',dl:'By when'}}
 },
 af:{
+ openMsg:"Maak jou yesno-boodskap oop",
+ shareBtn:"Deel yesno op WhatsApp",shareMsg:"Ek gebruik yesno om dinge op skrif ooreen te kom, met een tik op WhatsApp. Gratis, geen advertensies. Probeer dit:",
+ freeBeta:"Gratis app · Geen advertensies · Beta",
  fTheirPh:"Hulle WhatsApp-nommer (opsioneel)",pick:"Kies uit kontakte",recent:"Onlangs",
  tplH:"My sjablone",tplName:"Stoor as sjabloon (opsioneel)",tplNamePh:"bv. Nagskof Spil 2",tplSave:"Stoor sjabloon",tplSaved:"Gestoor",tplNeed:"Gee eers die sjabloon 'n naam.",tplDel:"Verwyder sjabloon",
  app:'yesno',tag:'Ooreenkomste met een tik',yes:'Ja',no:'Nee',
@@ -339,6 +349,9 @@ af:{
   other:{n:'Belofte of ander',w:'Ooreenkoms',wl:'Wat ooreengekom is',ph:'Ontmoet Saterdag om 8 by die koöperasie',dl:'Teen wanneer'}}
 },
 es:{
+ openMsg:"Abre tu mensaje de yesno",
+ shareBtn:"Compartir yesno por WhatsApp",shareMsg:"Uso yesno para acordar cosas por escrito, con un toque en WhatsApp. Gratis y sin anuncios. Pruébalo:",
+ freeBeta:"App gratis · Sin anuncios · Beta",
  fTheirPh:"Su número de WhatsApp (opcional)",pick:"Elegir de contactos",recent:"Recientes",
  tplH:"Mis plantillas",tplName:"Guardar como plantilla (opcional)",tplNamePh:"p. ej. Turno de noche Pívot 2",tplSave:"Guardar plantilla",tplSaved:"Guardada",tplNeed:"Primero ponle un nombre a la plantilla.",tplDel:"Quitar plantilla",
  app:'yesno',tag:'Acuerdos con un toque',yes:'Sí',no:'No',
@@ -396,6 +409,9 @@ es:{
   other:{n:'Promesa u otro',w:'Acuerdo',wl:'Lo acordado',ph:'Vernos en la cooperativa a las 8 el sábado',dl:'Para cuándo'}}
 },
 fr:{
+ openMsg:"Ouvre ton message yesno",
+ shareBtn:"Partager yesno sur WhatsApp",shareMsg:"J'utilise yesno pour me mettre d'accord par écrit, en un geste sur WhatsApp. Gratuit, sans pub. Essaie :",
+ freeBeta:"Appli gratuite · Sans pub · Bêta",
  fTheirPh:"Son numéro WhatsApp (facultatif)",pick:"Choisir dans les contacts",recent:"Récents",
  tplH:"Mes modèles",tplName:"Enregistrer comme modèle (facultatif)",tplNamePh:"ex. Équipe de nuit Pivot 2",tplSave:"Enregistrer le modèle",tplSaved:"Enregistré",tplNeed:"Donnez d'abord un nom au modèle.",tplDel:"Supprimer le modèle",
  app:'yesno',tag:'Des accords en un geste',yes:'Oui',no:'Non',
@@ -453,6 +469,9 @@ fr:{
   other:{n:'Promesse ou autre',w:'Accord',wl:'Ce qui est convenu',ph:'Rendez-vous à la coopérative samedi à 8 h',dl:'Pour quand'}}
 },
 pt:{
+ openMsg:"Abra sua mensagem do yesno",
+ shareBtn:"Compartilhar yesno no WhatsApp",shareMsg:"Uso o yesno para combinar coisas por escrito, com um toque no WhatsApp. Grátis e sem anúncios. Experimente:",
+ freeBeta:"App grátis · Sem anúncios · Beta",
  fTheirPh:"Número de WhatsApp da pessoa (opcional)",pick:"Escolher dos contatos",recent:"Recentes",
  tplH:"Meus modelos",tplName:"Salvar como modelo (opcional)",tplNamePh:"ex. Turno da noite Pivô 2",tplSave:"Salvar modelo",tplSaved:"Salvo",tplNeed:"Dê um nome ao modelo primeiro.",tplDel:"Remover modelo",
  app:'yesno',tag:'Acordos com um toque',yes:'Sim',no:'Não',
@@ -510,6 +529,9 @@ pt:{
   other:{n:'Promessa ou outro',w:'Acordo',wl:'O que foi combinado',ph:'Encontro na cooperativa às 8 no sábado',dl:'Até quando'}}
 },
 de:{
+ openMsg:"Öffne deine yesno-Nachricht",
+ shareBtn:"yesno auf WhatsApp teilen",shareMsg:"Ich nutze yesno, um Dinge schriftlich zu vereinbaren, mit einem Tipp auf WhatsApp. Kostenlos, ohne Werbung. Probier es aus:",
+ freeBeta:"Kostenlose App · Keine Werbung · Beta",
  fTheirPh:"WhatsApp-Nummer der Person (optional)",pick:"Aus Kontakten wählen",recent:"Zuletzt",
  tplH:"Meine Vorlagen",tplName:"Als Vorlage speichern (optional)",tplNamePh:"z. B. Nachtschicht Pivot 2",tplSave:"Vorlage speichern",tplSaved:"Gespeichert",tplNeed:"Geben Sie der Vorlage zuerst einen Namen.",tplDel:"Vorlage entfernen",
  app:'yesno',tag:'Vereinbarungen mit einem Tipp',yes:'Ja',no:'Nein',
@@ -567,6 +589,9 @@ de:{
   other:{n:'Versprechen oder Sonstiges',w:'Vereinbarung',wl:'Was vereinbart ist',ph:'Treffen am Samstag um 8 bei der Genossenschaft',dl:'Bis wann'}}
 },
 zh:{
+ openMsg:"打开你的 yesno 消息",
+ shareBtn:"在 WhatsApp 分享 yesno",shareMsg:"我用 yesno 在 WhatsApp 上一键把约定写下来。免费、无广告。试试看：",
+ freeBeta:"免费应用 · 无广告 · 测试版",
  fTheirPh:"对方的 WhatsApp 号码（可选）",pick:"从通讯录选择",recent:"最近",
  tplH:"我的模板",tplName:"另存为模板（可选）",tplNamePh:"例如：2号喷灌机夜班",tplSave:"保存模板",tplSaved:"已保存",tplNeed:"请先给模板起个名字。",tplDel:"删除模板",
  app:'yesno',tag:'一键达成协议',yes:'是',no:'否',
@@ -624,6 +649,9 @@ zh:{
   other:{n:'承诺或其他',w:'协议',wl:'约定的内容',ph:'周六8点在合作社见面',dl:'截止时间'}}
 },
 hi:{
+ openMsg:"अपना yesno संदेश खोलें",
+ shareBtn:"WhatsApp पर yesno शेयर करें",shareMsg:"मैं WhatsApp पर एक टैप में लिखित सहमति के लिए yesno इस्तेमाल करता/करती हूँ। मुफ़्त, बिना विज्ञापन। आज़माएँ:",
+ freeBeta:"मुफ़्त ऐप · कोई विज्ञापन नहीं · बीटा",
  fTheirPh:"उनका WhatsApp नंबर (वैकल्पिक)",pick:"संपर्कों से चुनें",recent:"हाल के",
  tplH:"मेरे टेम्पलेट",tplName:"टेम्पलेट के रूप में सेव करें (वैकल्पिक)",tplNamePh:"जैसे: रात की शिफ़्ट पिवट 2",tplSave:"टेम्पलेट सेव करें",tplSaved:"सेव हो गया",tplNeed:"पहले टेम्पलेट का नाम दें।",tplDel:"टेम्पलेट हटाएँ",
  app:'yesno',tag:'एक टैप में समझौते',yes:'हाँ',no:'ना',
@@ -681,6 +709,9 @@ hi:{
   other:{n:'वादा या अन्य',w:'समझौता',wl:'क्या तय हुआ',ph:'शनिवार 8 बजे सहकारी समिति पर मिलना',dl:'कब तक'}}
 },
 ar:{
+ openMsg:"افتح رسالة yesno الخاصة بك",
+ shareBtn:"شارك yesno على واتساب",shareMsg:"أستخدم yesno لتوثيق الاتفاقات كتابيًا بلمسة واحدة على واتساب. مجاني وبلا إعلانات. جرّبه:",
+ freeBeta:"تطبيق مجاني · بلا إعلانات · نسخة تجريبية",
  fTheirPh:"رقم واتساب الخاص به (اختياري)",pick:"اختر من جهات الاتصال",recent:"الأخيرة",
  tplH:"قوالبي",tplName:"احفظ كقالب (اختياري)",tplNamePh:"مثال: المناوبة الليلية المرشة 2",tplSave:"احفظ القالب",tplSaved:"تم الحفظ",tplNeed:"سمِّ القالب أولًا.",tplDel:"احذف القالب",
  app:'yesno',tag:'اتفاقات بلمسة واحدة',yes:'نعم',no:'لا',
@@ -738,6 +769,9 @@ ar:{
   other:{n:'وعد أو غيره',w:'اتفاق',wl:'ما تم الاتفاق عليه',ph:'نلتقي عند التعاونية الساعة 8 يوم السبت',dl:'حتى متى'}}
 },
 ru:{
+ openMsg:"Открой своё сообщение yesno",
+ shareBtn:"Поделиться yesno в WhatsApp",shareMsg:"Я пользуюсь yesno, чтобы договариваться письменно одним касанием в WhatsApp. Бесплатно, без рекламы. Попробуй:",
+ freeBeta:"Бесплатно · Без рекламы · Бета",
  fTheirPh:"Номер WhatsApp (необязательно)",pick:"Выбрать из контактов",recent:"Недавние",
  tplH:"Мои шаблоны",tplName:"Сохранить как шаблон (необязательно)",tplNamePh:"напр. Ночная смена, пивот 2",tplSave:"Сохранить шаблон",tplSaved:"Сохранено",tplNeed:"Сначала дайте шаблону название.",tplDel:"Удалить шаблон",
  app:'yesno',tag:'Договорённости одним касанием',yes:'Да',no:'Нет',
@@ -814,6 +848,7 @@ function applyStatic(){
   for(const el of document.querySelectorAll('[data-t]'))el.textContent=t(el.dataset.t);
   for(const el of document.querySelectorAll('[data-tp]'))el.placeholder=t(el.dataset.tp);
   $('cardImg').alt=t('cardAlt');
+  $('shareApp').href=wa('',t('shareMsg')+' https://bje66.com');
 }
 $('lang').addEventListener('change',e=>{LANG=e.target.value;langPicked=true;store.set('iou.lang',LANG);applyStatic();route(true)});
 
@@ -929,7 +964,7 @@ $('share').addEventListener('click',async()=>{
 let kind='ask';
 let ledger=store.get('iou.ledger',[]);
 const save=()=>store.set('iou.ledger',ledger);
-const sendText=o=>{const L=LANG;LANG=o.g&&I18N[o.g]?o.g:LANG;const s=t('sHi',o.b)+(o.k==='ask'?t('sAsk',summary(o)):t('sAgree',summary(o)))+t('sOpen')+(o.s?t('sSelfie'):'')+':\n'+linkFor(o);LANG=L;return s};
+const sendText=o=>{const L=LANG;LANG=o.g&&I18N[o.g]?o.g:LANG;const s=t('sHi',o.b)+(o.k==='ask'?t('sAsk',summary(o)):t('sAgree',summary(o)))+(o.s?t('sSelfie'):'')+'\n\n👉 *'+t('openMsg')+'* 👇\n'+linkFor(o);LANG=L;return s};
 const allLists = k => Object.values(I18N).map(d=>d.kinds[k]&&d.kinds[k].list).filter(Boolean);
 
 function renderKinds(){
