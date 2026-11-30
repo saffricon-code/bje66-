@@ -93,6 +93,7 @@ select{appearance:auto}
 .mic{display:inline-flex;align-items:center;gap:8px;min-height:44px;width:max-content;padding:0 18px;border-radius:99px;border:1px solid var(--teal);background:var(--paper);color:var(--teal);font:600 15px Inter,sans-serif;cursor:pointer;margin-top:4px}
 .mic.on{background:#e5383b;border-color:#e5383b;color:#fff}
 @media(prefers-reduced-motion:no-preference){.mic.on{animation:mp 1.2s ease-in-out infinite}@keyframes mp{50%{box-shadow:0 0 0 8px rgba(229,56,59,.18)}}}
+.microw{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:-6px}.micmsg{font-size:13px;color:var(--red);font-weight:600}
 .mictip{font-weight:400;font-size:13px;color:var(--mute)}
 .stars{display:flex;gap:6px}.stars button{width:48px;height:48px;border:0;background:transparent;font-size:34px;line-height:1;cursor:pointer;color:#c9d1d4;padding:0}.stars button.on{color:#f5b301}
 .photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -185,7 +186,8 @@ select{appearance:auto}
       <label><span data-t="fTheirPh"></span><input id="bPhone" inputmode="tel" placeholder="082 123 4567" autocomplete="off"></label>
     </div>
     <button class="btn sec pickbtn" type="button" id="pickC" hidden data-t="pick"></button>
-    <label><span id="wLabel"></span><textarea id="what" required rows="3"></textarea><button type="button" class="mic" data-for="what" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-t="speak">Speak</span></button><span class="mictip" hidden data-t="micTip"></span></label>
+    <label><span id="wLabel"></span><textarea id="what" required rows="3"></textarea><span class="mictip" hidden data-t="micTip"></span></label>
+    <div class="microw"><button type="button" class="mic" data-for="what" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-t="speak">Speak</span></button><span class="micmsg" data-for="what" hidden></span></div>
     <div class="two">
       <label id="amtL"><span data-t="fAmt"></span><input id="amt" inputmode="decimal" placeholder="0"></label>
       <label><span id="dLabel"></span><input id="due" type="date"></label>
@@ -194,7 +196,8 @@ select{appearance:auto}
       <p style="font-size:14px;font-weight:500;margin:0 0 6px" data-t="pPhotos"></p>
       <div class="photos" id="photos"></div>
     </div>
-    <label><span data-t="fDetails"></span><textarea id="terms" data-tp="fDetailsPh"></textarea><button type="button" class="mic" data-for="terms" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-t="speak">Speak</span></button></label>
+    <label><span data-t="fDetails"></span><textarea id="terms" data-tp="fDetailsPh"></textarea></label>
+    <div class="microw"><button type="button" class="mic" data-for="terms" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-t="speak">Speak</span></button><span class="micmsg" data-for="terms" hidden></span></div>
     <label><span data-t="fList"></span><textarea id="list" rows="4" data-tp="fListPh"></textarea><span style="font-weight:400;color:var(--mute);font-size:13px" data-t="fListNote"></span></label>
     <label class="check"><input type="checkbox" id="selfie" checked> <span data-t="fSelfie"></span></label>
     <div class="tplrow"><label><span data-t="tplName"></span><input id="tplName" data-tp="tplNamePh" maxlength="40"></label><button class="btn sec" type="button" id="tplSave" data-t="tplSave"></button></div>
@@ -234,7 +237,8 @@ select{appearance:auto}
       <label><span data-t="eWhy"></span><select id="eWhy">
         <option value="r1" data-t="r1"></option><option value="r2" data-t="r2"></option><option value="r3" data-t="r3"></option><option value="r4" data-t="r4"></option><option value="r5" data-t="r5"></option><option value="r6" data-t="r6"></option>
       </select></label>
-      <label><span data-t="eNote"></span><textarea id="eNote" data-tp="eNotePh"></textarea><button type="button" class="mic" data-for="eNote" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-t="speak">Speak</span></button></label>
+      <label><span data-t="eNote"></span><textarea id="eNote" data-tp="eNotePh"></textarea></label>
+    <div class="microw"><button type="button" class="mic" data-for="eNote" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-t="speak">Speak</span></button><span class="micmsg" data-for="eNote" hidden></span></div>
       <div class="acts">
         <a class="btn y" id="eSend" target="_blank" rel="noopener" data-t="eSend"></a>
         <button class="btn sec" id="eCancel" type="button" data-t="cancel"></button>
@@ -278,7 +282,8 @@ select{appearance:auto}
   <div class="stars" id="fbStars" role="radiogroup"></div>
   <p class="k" data-t="fbKind" style="margin:14px 0 6px"></p>
   <div class="kinds" id="fbKinds"></div>
-  <label style="margin-top:14px"><span data-t="fbText"></span><textarea id="fbText" rows="3" data-tp="fbTextPh"></textarea><button type="button" class="mic" data-for="fbText" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-t="speak">Speak</span></button></label>
+  <label style="margin-top:14px"><span data-t="fbText"></span><textarea id="fbText" rows="3" data-tp="fbTextPh"></textarea></label>
+    <div class="microw"><button type="button" class="mic" data-for="fbText" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-t="speak">Speak</span></button><span class="micmsg" data-for="fbText" hidden></span></div>
   <a class="btn y" id="fbSend" target="_blank" rel="noopener" style="margin-top:14px" data-t="fbSend"></a>
   <p class="note" data-t="fbNote"></p>
 </section></div>
@@ -287,6 +292,7 @@ select{appearance:auto}
 {
 const I18N = {
 en:{
+ micBlocked:"Microphone blocked. Allow the microphone for this site in your browser settings, then try again.",micNoSpeech:"Didn't hear anything. Tap Speak and talk a bit louder.",
  socH:"Share yesno",socMore:"More…",socCopy:"Copy link",socCopied:"Copied",socEmail:"Email",socSms:"SMS",socSubj:"yesno: the app for small agreements",
  supBtn:"Support yesno · pay what you can",supH:"Pay what you can",supP:"yesno is free, with no ads. If it helped you, any amount from $1 keeps it going.",supOther:"Other amount",supNudge:"yesno is free. If it helped you, pay what you can.",supLater:"Maybe later",
  pPhotos:"Photos",pReg:"Registration number",pOdo:"Odometer / hour meter",pPump:"Pump reading",pBefore:"Item before use",pTake:"Tap to take photo",pCard:"Record card",pShare:"Send photos and link on WhatsApp",pSave:"Save the picture",pNote:"The photos go as one picture card. The link carries the details for a Yes or No.",pSent:"{0} photos sent with this message",pRec:"{0} record",
@@ -354,6 +360,7 @@ en:{
   other:{n:'Promise or other',w:'Agreement',wl:'What\'s agreed',ph:'Meet at the co-op at 8 on Saturday',dl:'By when'}}
 },
 af:{
+ micBlocked:"Mikrofoon geblokkeer. Laat die mikrofoon vir hierdie webwerf toe in jou blaaier se instellings en probeer weer.",micNoSpeech:"Niks gehoor nie. Tik Praat en praat 'n bietjie harder.",
  socH:"Deel yesno",socMore:"Meer…",socCopy:"Kopieer skakel",socCopied:"Gekopieer",socEmail:"E-pos",socSms:"SMS",socSubj:"yesno: die app vir klein ooreenkomste",
  supBtn:"Ondersteun yesno · betaal wat jy kan",supH:"Betaal wat jy kan",supP:"yesno is gratis, sonder advertensies. As dit jou gehelp het, hou enige bedrag vanaf $1 dit aan die gang.",supOther:"Ander bedrag",supNudge:"yesno is gratis. As dit jou gehelp het, betaal wat jy kan.",supLater:"Miskien later",
  pPhotos:"Foto's",pReg:"Registrasienommer",pOdo:"Odometer / uurmeter",pPump:"Pomplesing",pBefore:"Item voor gebruik",pTake:"Tik om foto te neem",pCard:"Rekordkaart",pShare:"Stuur foto's en skakel op WhatsApp",pSave:"Stoor die prent",pNote:"Die foto's gaan as een prentkaart. Die skakel dra die besonderhede vir 'n Ja of Nee.",pSent:"{0} foto's saam met hierdie boodskap gestuur",pRec:"{0}-rekord",
@@ -421,6 +428,7 @@ af:{
   other:{n:'Belofte of ander',w:'Ooreenkoms',wl:'Wat ooreengekom is',ph:'Ontmoet Saterdag om 8 by die koöperasie',dl:'Teen wanneer'}}
 },
 es:{
+ micBlocked:"Micrófono bloqueado. Permite el micrófono para este sitio en los ajustes del navegador e inténtalo de nuevo.",micNoSpeech:"No se oyó nada. Toca Hablar y habla un poco más alto.",
  socH:"Compartir yesno",socMore:"Más…",socCopy:"Copiar enlace",socCopied:"Copiado",socEmail:"Correo",socSms:"SMS",socSubj:"yesno: la app para pequeños acuerdos",
  supBtn:"Apoya yesno · paga lo que puedas",supH:"Paga lo que puedas",supP:"yesno es gratis y sin anuncios. Si te ha servido, cualquier cantidad desde $1 lo mantiene en marcha.",supOther:"Otra cantidad",supNudge:"yesno es gratis. Si te ha servido, paga lo que puedas.",supLater:"Quizás luego",
  pPhotos:"Fotos",pReg:"Matrícula",pOdo:"Odómetro / horómetro",pPump:"Lectura del surtidor",pBefore:"Objeto antes del uso",pTake:"Toca para hacer la foto",pCard:"Tarjeta de registro",pShare:"Enviar fotos y enlace por WhatsApp",pSave:"Guardar la imagen",pNote:"Las fotos van en una sola tarjeta. El enlace lleva los detalles para un Sí o un No.",pSent:"{0} fotos enviadas con este mensaje",pRec:"Registro de {0}",
@@ -488,6 +496,7 @@ es:{
   other:{n:'Promesa u otro',w:'Acuerdo',wl:'Lo acordado',ph:'Vernos en la cooperativa a las 8 el sábado',dl:'Para cuándo'}}
 },
 fr:{
+ micBlocked:"Micro bloqué. Autorisez le micro pour ce site dans les réglages du navigateur, puis réessayez.",micNoSpeech:"Rien entendu. Touchez Parler et parlez un peu plus fort.",
  socH:"Partager yesno",socMore:"Plus…",socCopy:"Copier le lien",socCopied:"Copié",socEmail:"E-mail",socSms:"SMS",socSubj:"yesno: l'appli des petits accords",
  supBtn:"Soutenir yesno · payez ce que vous pouvez",supH:"Payez ce que vous pouvez",supP:"yesno est gratuit et sans pub. S'il vous a aidé, tout montant à partir de 1 $ le fait vivre.",supOther:"Autre montant",supNudge:"yesno est gratuit. S'il vous a aidé, payez ce que vous pouvez.",supLater:"Plus tard",
  pPhotos:"Photos",pReg:"Immatriculation",pOdo:"Compteur km / horaire",pPump:"Relevé de la pompe",pBefore:"Objet avant utilisation",pTake:"Touchez pour prendre la photo",pCard:"Fiche",pShare:"Envoyer photos et lien sur WhatsApp",pSave:"Enregistrer l'image",pNote:"Les photos partent en une seule image. Le lien porte les détails pour un Oui ou un Non.",pSent:"{0} photos envoyées avec ce message",pRec:"Fiche {0}",
@@ -555,6 +564,7 @@ fr:{
   other:{n:'Promesse ou autre',w:'Accord',wl:'Ce qui est convenu',ph:'Rendez-vous à la coopérative samedi à 8 h',dl:'Pour quand'}}
 },
 pt:{
+ micBlocked:"Microfone bloqueado. Permita o microfone para este site nas configurações do navegador e tente de novo.",micNoSpeech:"Não ouvi nada. Toque em Falar e fale um pouco mais alto.",
  socH:"Compartilhar yesno",socMore:"Mais…",socCopy:"Copiar link",socCopied:"Copiado",socEmail:"E-mail",socSms:"SMS",socSubj:"yesno: o app para pequenos acordos",
  supBtn:"Apoie o yesno · pague o que puder",supH:"Pague o que puder",supP:"O yesno é grátis e sem anúncios. Se ajudou você, qualquer valor a partir de US$1 o mantém funcionando.",supOther:"Outro valor",supNudge:"O yesno é grátis. Se ajudou você, pague o que puder.",supLater:"Talvez depois",
  pPhotos:"Fotos",pReg:"Placa",pOdo:"Hodômetro / horímetro",pPump:"Leitura da bomba",pBefore:"Item antes do uso",pTake:"Toque para tirar a foto",pCard:"Cartão de registro",pShare:"Enviar fotos e link no WhatsApp",pSave:"Salvar a imagem",pNote:"As fotos vão num único cartão. O link leva os detalhes para um Sim ou Não.",pSent:"{0} fotos enviadas com esta mensagem",pRec:"Registro de {0}",
@@ -622,6 +632,7 @@ pt:{
   other:{n:'Promessa ou outro',w:'Acordo',wl:'O que foi combinado',ph:'Encontro na cooperativa às 8 no sábado',dl:'Até quando'}}
 },
 de:{
+ micBlocked:"Mikrofon blockiert. Erlauben Sie das Mikrofon für diese Seite in den Browser-Einstellungen und versuchen Sie es erneut.",micNoSpeech:"Nichts gehört. Tippen Sie auf Sprechen und sprechen Sie etwas lauter.",
  socH:"yesno teilen",socMore:"Mehr…",socCopy:"Link kopieren",socCopied:"Kopiert",socEmail:"E-Mail",socSms:"SMS",socSubj:"yesno: Die App für kleine Vereinbarungen",
  supBtn:"yesno unterstützen · zahl, was du kannst",supH:"Zahl, was du kannst",supP:"yesno ist kostenlos und werbefrei. Wenn es dir geholfen hat, hält jeder Betrag ab 1 $ es am Laufen.",supOther:"Anderer Betrag",supNudge:"yesno ist kostenlos. Wenn es dir geholfen hat, zahl, was du kannst.",supLater:"Vielleicht später",
  pPhotos:"Fotos",pReg:"Kennzeichen",pOdo:"Kilometer- / Betriebsstundenzähler",pPump:"Zapfsäulenanzeige",pBefore:"Gerät vor der Nutzung",pTake:"Tippen für Foto",pCard:"Nachweiskarte",pShare:"Fotos und Link per WhatsApp senden",pSave:"Bild speichern",pNote:"Die Fotos gehen als eine Bildkarte. Der Link enthält die Details für Ja oder Nein.",pSent:"{0} Fotos mit dieser Nachricht gesendet",pRec:"{0}-Nachweis",
@@ -689,6 +700,7 @@ de:{
   other:{n:'Versprechen oder Sonstiges',w:'Vereinbarung',wl:'Was vereinbart ist',ph:'Treffen am Samstag um 8 bei der Genossenschaft',dl:'Bis wann'}}
 },
 zh:{
+ micBlocked:"麦克风被阻止。请在浏览器设置中允许此网站使用麦克风，然后重试。",micNoSpeech:"没有听到声音。请点“说话”并大声一点。",
  socH:"分享 yesno",socMore:"更多…",socCopy:"复制链接",socCopied:"已复制",socEmail:"邮件",socSms:"短信",socSubj:"yesno：小约定的应用",
  supBtn:"支持 yesno · 随心付",supH:"随心付",supP:"yesno 免费且无广告。如果它帮到了你，1 美元起的任何金额都能让它继续运行。",supOther:"其他金额",supNudge:"yesno 是免费的。如果它帮到了你，请随心支付。",supLater:"以后再说",
  pPhotos:"照片",pReg:"车牌号",pOdo:"里程表 / 工时表",pPump:"油泵读数",pBefore:"使用前的物品",pTake:"点击拍照",pCard:"记录卡",pShare:"通过 WhatsApp 发送照片和链接",pSave:"保存图片",pNote:"照片合成一张卡片发送；链接包含\"是/否\"所需的详情。",pSent:"随此消息发送了 {0} 张照片",pRec:"{0}记录",
@@ -756,6 +768,7 @@ zh:{
   other:{n:'承诺或其他',w:'协议',wl:'约定的内容',ph:'周六8点在合作社见面',dl:'截止时间'}}
 },
 hi:{
+ micBlocked:"माइक्रोफ़ोन रुका है। ब्राउज़र सेटिंग में इस साइट के लिए माइक्रोफ़ोन की अनुमति दें और फिर कोशिश करें।",micNoSpeech:"कुछ सुनाई नहीं दिया। बोलें पर टैप करें और थोड़ा ज़ोर से बोलें।",
  socH:"yesno शेयर करें",socMore:"और…",socCopy:"लिंक कॉपी करें",socCopied:"कॉपी हो गया",socEmail:"ईमेल",socSms:"SMS",socSubj:"yesno: छोटे समझौतों का ऐप",
  supBtn:"yesno का साथ दें · जितना हो सके दें",supH:"जितना हो सके दें",supP:"yesno मुफ़्त है, बिना विज्ञापन। अगर इससे मदद मिली, तो $1 से कोई भी राशि इसे चलाए रखती है।",supOther:"अन्य राशि",supNudge:"yesno मुफ़्त है। अगर इससे मदद मिली, तो जितना हो सके दें।",supLater:"शायद बाद में",
  pPhotos:"फ़ोटो",pReg:"रजिस्ट्रेशन नंबर",pOdo:"ओडोमीटर / घंटा मीटर",pPump:"पंप रीडिंग",pBefore:"उपयोग से पहले चीज़",pTake:"फ़ोटो लेने के लिए टैप करें",pCard:"रिकॉर्ड कार्ड",pShare:"WhatsApp पर फ़ोटो और लिंक भेजें",pSave:"तस्वीर सेव करें",pNote:"फ़ोटो एक कार्ड में जाती हैं। लिंक में हाँ या ना के लिए विवरण है।",pSent:"इस संदेश के साथ {0} फ़ोटो भेजी गईं",pRec:"{0} रिकॉर्ड",
@@ -823,6 +836,7 @@ hi:{
   other:{n:'वादा या अन्य',w:'समझौता',wl:'क्या तय हुआ',ph:'शनिवार 8 बजे सहकारी समिति पर मिलना',dl:'कब तक'}}
 },
 ar:{
+ micBlocked:"الميكروفون محظور. اسمح بالميكروفون لهذا الموقع من إعدادات المتصفح ثم حاول مجددًا.",micNoSpeech:"لم أسمع شيئًا. اضغط تحدّث وتكلم بصوت أعلى قليلًا.",
  socH:"شارك yesno",socMore:"المزيد…",socCopy:"انسخ الرابط",socCopied:"تم النسخ",socEmail:"البريد",socSms:"رسالة SMS",socSubj:"yesno: تطبيق الاتفاقات الصغيرة",
  supBtn:"ادعم yesno · ادفع ما تستطيع",supH:"ادفع ما تستطيع",supP:"yesno مجاني وبلا إعلانات. إذا ساعدك، فأي مبلغ من 1 دولار يبقيه مستمرًا.",supOther:"مبلغ آخر",supNudge:"yesno مجاني. إذا ساعدك، ادفع ما تستطيع.",supLater:"ربما لاحقًا",
  pPhotos:"الصور",pReg:"رقم اللوحة",pOdo:"عداد المسافة / الساعات",pPump:"قراءة المضخة",pBefore:"الغرض قبل الاستخدام",pTake:"اضغط لالتقاط صورة",pCard:"بطاقة السجل",pShare:"أرسل الصور والرابط عبر واتساب",pSave:"احفظ الصورة",pNote:"تُرسل الصور كبطاقة واحدة، والرابط يحمل التفاصيل للإجابة بنعم أو لا.",pSent:"أُرسلت {0} صور مع هذه الرسالة",pRec:"سجل {0}",
@@ -890,6 +904,7 @@ ar:{
   other:{n:'وعد أو غيره',w:'اتفاق',wl:'ما تم الاتفاق عليه',ph:'نلتقي عند التعاونية الساعة 8 يوم السبت',dl:'حتى متى'}}
 },
 ru:{
+ micBlocked:"Микрофон заблокирован. Разрешите микрофон для этого сайта в настройках браузера и попробуйте снова.",micNoSpeech:"Ничего не слышно. Нажмите «Говорить» и говорите чуть громче.",
  socH:"Поделиться yesno",socMore:"Ещё…",socCopy:"Копировать ссылку",socCopied:"Скопировано",socEmail:"Почта",socSms:"SMS",socSubj:"yesno: Приложение для небольших договорённостей",
  supBtn:"Поддержать yesno · платите сколько можете",supH:"Платите сколько можете",supP:"yesno бесплатен и без рекламы. Если он помог, любая сумма от $1 поддержит его работу.",supOther:"Другая сумма",supNudge:"yesno бесплатен. Если он помог, заплатите сколько можете.",supLater:"Может, позже",
  pPhotos:"Фото",pReg:"Госномер",pOdo:"Одометр / счётчик моточасов",pPump:"Показание колонки",pBefore:"Вещь до использования",pTake:"Нажмите, чтобы снять фото",pCard:"Карточка учёта",pShare:"Отправить фото и ссылку в WhatsApp",pSave:"Сохранить картинку",pNote:"Фото уходят одной карточкой. Ссылка несёт детали для ответа Да или Нет.",pSent:"С этим сообщением отправлено фото: {0}",pRec:"Учёт: {0}",
@@ -977,7 +992,7 @@ function applyStatic(){
   for(const el of document.querySelectorAll('[data-tp]'))el.placeholder=t(el.dataset.tp);
   $('cardImg').alt=t('cardAlt');
   {const ph='+'+homeCC()+' …';for(const id of ['lPhone','bPhone','ePh'])$(id).placeholder=ph}
-  micShow();if(typeof micUI==='function')micUI(!!(micBtn&&micBtn.classList.contains('on')));
+  micShow();micUI(micOn);
   if(!$('fbBox').hidden&&typeof fbRender==='function')fbRender();
   $('shareApp').href=wa('',t('shareMsg')+' https://bje66.com');
   {const U='https://bje66.com',e=encodeURIComponent,m=t('shareMsg');
@@ -1001,6 +1016,8 @@ const date = d => {const x=new Date(d+'T12:00:00');return isNaN(x)?d:fmt(x,{day:
 const CC={ZA:'27',NA:'264',BW:'267',ZW:'263',ZM:'260',MZ:'258',LS:'266',SZ:'268',KE:'254',NG:'234',GH:'233',EG:'20',MA:'212',GB:'44',IE:'353',NL:'31',BE:'32',DE:'49',AT:'43',CH:'41',FR:'33',ES:'34',PT:'351',IT:'39',PL:'48',RU:'7',US:'1',CA:'1',MX:'52',BR:'55',AR:'54',CL:'56',CO:'57',IN:'91',PK:'92',CN:'86',HK:'852',SG:'65',AE:'971',SA:'966',AU:'61',NZ:'64'};
 const LANGCC={af:'27',en:'27',es:'34',fr:'33',pt:'55',de:'49',zh:'86',hi:'91',ar:'971',ru:'7'};
 function homeCC(){const own=String(store.get('iou.me',{}).p||'').trim();if(/^(\+|00)/.test(own)){const d=own.replace(/\D/g,'').replace(/^00/,'');const hit=Object.values(CC).sort((a,b)=>b.length-a.length).find(c=>d.startsWith(c));if(hit)return hit}
+  try{const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';const TZ={'Africa/Johannesburg':'ZA','Africa/Windhoek':'NA','Africa/Gaborone':'BW','Africa/Harare':'ZW','Africa/Lusaka':'ZM','Africa/Maputo':'MZ','Africa/Maseru':'LS','Africa/Mbabane':'SZ','Africa/Nairobi':'KE','Africa/Lagos':'NG','Africa/Accra':'GH','Africa/Cairo':'EG','Africa/Casablanca':'MA','Europe/London':'GB','Europe/Dublin':'IE','Europe/Amsterdam':'NL','Europe/Brussels':'BE','Europe/Berlin':'DE','Europe/Vienna':'AT','Europe/Zurich':'CH','Europe/Paris':'FR','Europe/Madrid':'ES','Europe/Lisbon':'PT','Europe/Rome':'IT','Europe/Warsaw':'PL','Europe/Moscow':'RU','America/Sao_Paulo':'BR','America/Mexico_City':'MX','America/Argentina/Buenos_Aires':'AR','America/Santiago':'CL','America/Bogota':'CO','Asia/Kolkata':'IN','Asia/Calcutta':'IN','Asia/Karachi':'PK','Asia/Shanghai':'CN','Asia/Hong_Kong':'HK','Asia/Singapore':'SG','Asia/Dubai':'AE','Asia/Riyadh':'SA','Pacific/Auckland':'NZ','America/Toronto':'CA','America/Vancouver':'CA'};
+    let c=TZ[tz];if(!c&&tz.startsWith('Australia/'))c='AU';if(!c&&/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit)$/.test(tz))c='US';if(c&&CC[c])return CC[c]}catch(e){}
   for(const l of (navigator.languages||[navigator.language||''])){const m=/[-_]([A-Za-z]{2})$/.exec(l);if(m&&CC[m[1].toUpperCase()])return CC[m[1].toUpperCase()]}
   return LANGCC[LANG]||'27'}
 const phone = p => {const raw=String(p).trim();let d=raw.replace(/\D/g,'');if(!d)return '';
@@ -1147,20 +1164,30 @@ function renderLedger(){
 }
 /* ---------- Voice to text ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-let DICT=null,micBtn=null,micTa=null,micBase='',rec=null;
-function micUI(on){for(const b of document.querySelectorAll('.mic')){const me=on&&b===micBtn;b.classList.toggle('on',me);b.querySelector('span').textContent=me?t('listening'):t('speak')}}
+const ANDROID=/Android/i.test(navigator.userAgent);
+let DICT=null,micBtn=null,micTa=null,micBase='',rec=null,micOn=false,micHeard=false;
+function micMsg(txt){for(const m of document.querySelectorAll('.micmsg')){const me=micBtn&&m.dataset.for===micBtn.dataset.for&&txt;m.hidden=!me;m.textContent=me?txt:''}}
+function micUI(on){micOn=on;for(const b of document.querySelectorAll('.mic')){const me=on&&b===micBtn;b.classList.toggle('on',me);b.querySelector('span').textContent=me?t('listening'):t('speak')}}
 function micShow(){const ok=!!(DICT||SR);for(const b of document.querySelectorAll('.mic'))b.hidden=!ok;for(const x of document.querySelectorAll('.mictip'))x.hidden=ok}
-function micStop(){if(DICT&&DICT.active())DICT.stop().catch(()=>{});if(rec){try{rec.stop()}catch(e){}}}
-function micStart(b){
-  micBtn=b;micTa=$(b.dataset.for);micBase=micTa.value;micUI(true);
-  if(DICT){DICT.start().catch(e=>{micUI(false);if(e&&(e.code==='not_granted'||e.code==='unavailable')){DICT=null;micShow()}});return}
-  rec=new SR();rec.lang=LOC[LANG]||'en-ZA';rec.continuous=true;rec.interimResults=true;
-  rec.onresult=e=>{let txt='';for(const r of e.results)txt+=r[0].transcript;txt=txt.trim();micTa.value=(micBase&&txt?micBase.replace(/\s+$/,'')+' ':micBase)+txt;micTa.dispatchEvent(new Event('input'))};
-  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){for(const b of document.querySelectorAll('.mic'))b.hidden=true;for(const x of document.querySelectorAll('.mictip'))x.hidden=false}};
-  rec.onend=()=>{rec=null;micUI(false)};
-  try{rec.start()}catch(e){micUI(false)}
+function micStop(){micOn=false;if(DICT&&DICT.active())DICT.stop().catch(()=>{});if(rec){try{rec.stop()}catch(e){}}micUI(false)}
+function srRun(){
+  rec=new SR();rec.lang=LOC[LANG]||'en-ZA';rec.continuous=!ANDROID;rec.interimResults=true;rec.maxAlternatives=1;
+  const base=micTa.value;
+  rec.onresult=e=>{let txt='';for(let i=0;i<e.results.length;i++)txt+=e.results[i][0].transcript;txt=txt.trim();if(txt)micHeard=true;
+    micTa.value=(base&&txt?base.replace(/\s+$/,'')+' ':base)+txt;micTa.dispatchEvent(new Event('input'))};
+  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'){micOn=false;micMsg(t('micBlocked'))}
+    else if(e.error==='no-speech'&&!micHeard){micOn=false;micMsg(t('micNoSpeech'))}};
+  rec.onend=()=>{rec=null;if(micOn){try{srRun()}catch(e){micUI(false)}}else micUI(false)};
+  rec.start();
 }
-for(const b of document.querySelectorAll('.mic'))b.addEventListener('click',e=>{e.preventDefault();if(b.classList.contains('on')){micStop();return}micStop();micStart(b)});
+function micStart(b){
+  micBtn=b;micTa=$(b.dataset.for);micBase=micTa.value;micHeard=false;micMsg('');
+  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+  if(DICT){micUI(true);DICT.start().catch(e=>{micUI(false);if(e&&(e.code==='not_granted'||e.code==='unavailable')){DICT=null;micShow();if(e.code==='not_granted')micMsg(t('micBlocked'))}});return}
+  if(!window.isSecureContext){micMsg(t('micBlocked'));return}
+  micUI(true);try{srRun()}catch(e){micUI(false);micMsg(t('micBlocked'))}
+}
+for(const b of document.querySelectorAll('.mic'))b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(b.classList.contains('on')){micStop();return}if(micOn||rec)micStop();micStart(b)});
 (async()=>{try{if(window.claude&&typeof window.claude.use==='function'){const d=await window.claude.use('dictation');if(d){DICT=d;
   d.onPartial(({text})=>{if(micTa)micTa.value=micBase+(text?(micBase&&!/\s$/.test(micBase)?' ':'')+text:'')});
   d.onFinal(({text})=>{if(!micTa)return;micBase=micBase?micBase+text:text.replace(/^\s+/,'');micTa.value=micBase;micTa.dispatchEvent(new Event('input'))});
